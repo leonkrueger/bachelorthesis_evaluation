@@ -12,7 +12,13 @@
             "0.2_0.375_0.5_0.5": 0.3835485780534314
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.29302314513368966
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.4341636883484249
+        }
     },
     "spider2_EU_soccer": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {
@@ -39,6 +45,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.7286660081769741
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.4397830745981429
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.5244145404998078
         }
     },
     "wikidb_heaphy-sketchbook-no-2": {
@@ -54,7 +66,13 @@
             "0.2_0.375_0.5_0.5": 0.7449382230285895
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.43801267178990083
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.6424699236834346
+        }
     },
     "bird_student_club": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -69,7 +87,13 @@
             "0.2_0.375_0.5_0.5": 0.8768232844048061
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6984510654688336
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9376427035122687
+        }
     },
     "bird_toxicology": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -84,7 +108,13 @@
             "0.2_0.375_0.5_0.5": 0.713507625272331
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6490801596064754
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.7002501563477173
+        }
     },
     "wikidb_paz-domain-superfamily": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -99,7 +129,13 @@
             "0.2_0.375_0.5_0.5": 0.7232126099745867
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5175075418214384
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.7116301888634738
+        }
     },
     "wikidb_rsga-gtpase-domain-protein-family": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -114,7 +150,13 @@
             "0.2_0.375_0.5_0.5": 0.8240423381162508
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6399449099855904
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9695333369458078
+        }
     },
     "spider2_Airlines": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {
@@ -141,6 +183,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.9121184906711223
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.7635688728719419
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.868201581027668
         }
     },
     "spider_chinook_1": {
@@ -156,7 +204,13 @@
             "0.2_0.375_0.5_0.5": 0.8421008904262494
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6475767597946039
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.6892567127861245
+        }
     },
     "spider_swimming": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -171,7 +225,13 @@
             "0.2_0.375_0.5_0.5": 0.868831168831169
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.48094787157287155
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9903846153846154
+        }
     },
     "spider_company_office": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -186,7 +246,13 @@
             "0.2_0.375_0.5_0.5": 0.8663030439346229
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6625549613784908
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9846491228070176
+        }
     },
     "spider_theme_gallery": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -201,7 +267,13 @@
             "0.2_0.375_0.5_0.5": 0.980952380952381
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6258974358974357
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9587301587301588
+        }
     },
     "bird_thrombosis_prediction": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -216,7 +288,13 @@
             "0.2_0.375_0.5_0.5": 0.47013913480702785
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.3920697658332752
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.8466489459395596
+        }
     },
     "bird_debit_card_specializing": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -231,7 +309,13 @@
             "0.2_0.375_0.5_0.5": 0.942125662994696
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5899667469326912
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.8997979797979798
+        }
     },
     "bird_card_games": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -246,7 +330,11 @@
             "0.2_0.375_0.5_0.5": 0.4897431490452085
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.33915719357918606
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {}
     },
     "bird_codebase_community": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -261,7 +349,13 @@
             "0.2_0.375_0.5_0.5": 0.6251922350136635
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.4313365008007865
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.60436241998742
+        }
     },
     "bird_formula_1": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -276,7 +370,13 @@
             "0.2_0.375_0.5_0.5": 0.783884998692527
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5645983703534608
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.705820196506471
+        }
     },
     "spider_candidate_poll": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -291,7 +391,13 @@
             "0.2_0.375_0.5_0.5": 1.0
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6044372294372293
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 1.0
+        }
     },
     "spider_decoration_competition": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -306,7 +412,13 @@
             "0.2_0.375_0.5_0.5": 0.9666666666666667
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.4918981481481481
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.8958333333333334
+        }
     },
     "wikidb_peptidase-u32-collagenase-family": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -321,7 +433,13 @@
             "0.2_0.375_0.5_0.5": 0.5335921437781966
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5260026942520848
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.795768225071682
+        }
     },
     "spider_entrepreneur": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -336,7 +454,13 @@
             "0.2_0.375_0.5_0.5": 0.95
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.4583333333333333
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9545454545454545
+        }
     },
     "spider_soccer_2": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -351,7 +475,13 @@
             "0.2_0.375_0.5_0.5": 0.7592592592592592
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.611111111111111
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9696969696969697
+        }
     },
     "wikidb_tammerkoski": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -366,7 +496,13 @@
             "0.2_0.375_0.5_0.5": 0.8594887434907665
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6850990117305893
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9633002537314519
+        }
     },
     "spider2_EntertainmentAgency": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {
@@ -393,6 +529,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.9064574759761926
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6375515224754221
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9442127212489204
         }
     },
     "bird_superhero": {
@@ -408,7 +550,13 @@
             "0.2_0.375_0.5_0.5": 0.75395642281504
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6782745584738619
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.8437036147388982
+        }
     },
     "wikidb_novelette": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -423,7 +571,13 @@
             "0.2_0.375_0.5_0.5": 0.6669674201349484
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5057765354320032
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.8928281109876557
+        }
     },
     "bird_california_schools": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -438,7 +592,13 @@
             "0.2_0.375_0.5_0.5": 0.35935433391812427
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.2898131130867601
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.8159902846952288
+        }
     },
     "spider2_Pagila": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {
@@ -465,6 +625,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.9431265647932315
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.688126503126503
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.5934692171520816
         }
     },
     "spider2_IPL": {
@@ -492,6 +658,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.8353572729132193
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5598085410013327
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.7630492846525455
         }
     },
     "spider2_Db-IMDB": {
@@ -519,6 +691,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.6149478726401804
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.48807495922880534
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.6475238009853393
         }
     },
     "wikidb_chemotaxis-methyl-accepting-receptor-tar-related-ligand-binding-domain-protein-family": {
@@ -534,7 +712,13 @@
             "0.2_0.375_0.5_0.5": 0.6111983829375133
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.6473561431409193
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9148193326865645
+        }
     },
     "wikidb_alpha-defensins": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -549,7 +733,13 @@
             "0.2_0.375_0.5_0.5": 0.7247076023391812
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5565182680567298
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9760683760683762
+        }
     },
     "wikidb_burial-vault": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -564,7 +754,11 @@
             "0.2_0.375_0.5_0.5": 0.47176903109458984
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.3740367415435971
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {}
     },
     "bird_financial": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {},
@@ -579,7 +773,13 @@
             "0.2_0.375_0.5_0.5": 0.6085368692601538
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.4288538327262723
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.7032137535263061
+        }
     },
     "spider2_school_scheduling": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {
@@ -606,6 +806,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.7441647241647242
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5655852542519211
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.6491271814605147
         }
     },
     "spider2_stacking": {
@@ -633,6 +839,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.7291848872783195
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.4007831667442651
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.5575644036546048
         }
     },
     "bird_european_football_2": {
@@ -648,7 +860,13 @@
             "0.2_0.375_0.5_0.5": 0.6036735682540788
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.44946565370389885
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.6309719926037147
+        }
     },
     "spider2_imdb_movies": {
         "justine_3_3_retry_with_feedback_old_db_prompt": {
@@ -675,6 +893,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.7003953465444148
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.5167556316273697
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9273872175132679
         }
     },
     "spider2_California_Traffic_Collision": {
@@ -702,6 +926,12 @@
         "gold_standard": 1.0,
         "justine_3_3_retry_with_feedback_certainty": {
             "0.2_0.375_0.5_0.5": 0.5674469112160638
+        },
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.34906173387412887
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.5137951359390831
         }
     },
     "spider_workshop_paper": {
@@ -717,6 +947,12 @@
             "0.2_0.375_0.5_0.5": 0.8863636363636364
         },
         "gold_standard": 1.0,
-        "justine_3_3_retry_with_feedback_certainty": {}
+        "justine_3_3_retry_with_feedback_certainty": {},
+        "justine_v0": {
+            "0.2_0.375_0.5_0.5": 0.8122895622895623
+        },
+        "justine_3_3_retry_with_feedback_two_shot_optimization1": {
+            "0.2_0.375_0.5_0.5": 0.9555555555555556
+        }
     }
 }

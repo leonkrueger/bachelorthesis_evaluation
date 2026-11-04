@@ -18,14 +18,19 @@ from util.adjustments import EXPERIMENTS
 from util.evaluation.accuracy import AccuracyEvaluation
 from util.evaluation.evaluation import Evaluation
 from util.evaluation.f1_score import F1Score, EvaluationType
-from util.evaluation.number_of_entities import NumberOfTablesEvaluation, NumberOfColumnsEvaluation
+from util.evaluation.number_of_entities import (
+    NumberOfTablesEvaluation,
+    NumberOfColumnsEvaluation,
+)
 from util.evaluation.sparsity import SparsityEvaluation
 
 folder = "data"
 
-write_averages_per_strategy = True
+write_averages_per_strategy = False
 
-evaluation = F1Score(strict_score=False, evaluation_type=EvaluationType.F1_SCORE)
+evaluation = F1Score(
+    strict_score=True, include_null_values=True, evaluation_type=EvaluationType.F1_SCORE
+)
 # evaluation = SparsityEvaluation()
 # evaluation = NumberOfTablesEvaluation()
 # evaluation = NumberOfColumnsEvaluation()

@@ -1,0 +1,36 @@
+[
+    [
+        "sensordata",
+        "container"
+    ],
+    [
+        "sensordata",
+        "transportinfo"
+    ],
+    [
+        "sensordata",
+        "transportinfo",
+        "container"
+    ],
+    [
+        "regulatoryandmaintenance",
+        "shipments"
+    ],
+    [
+        "sensordata",
+        "container",
+        "vaccinedetails"
+    ],
+    [
+        "container_depletion_rank_view",
+        "container"
+    ],
+    [
+        "sensordata",
+        "container_tss_monitoring"
+    ],
+    [
+        "route_completion_percentage",
+        "transportinfo"
+    ]
+]

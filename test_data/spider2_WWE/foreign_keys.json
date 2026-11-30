@@ -1,80 +1,80 @@
 [
     {
-        "table_name": "Cards",
+        "table_name": "cards",
         "column_names": [
             "table_id"
         ],
-        "reference_table_name": "Tables",
+        "reference_table_name": "tables",
         "reference_column_names": [
             "id"
         ]
     },
     {
-        "table_name": "Cards",
+        "table_name": "cards",
         "column_names": [
             "location_id"
         ],
-        "reference_table_name": "Locations",
+        "reference_table_name": "locations",
         "reference_column_names": [
             "id"
         ]
     },
     {
-        "table_name": "Cards",
+        "table_name": "cards",
         "column_names": [
             "promotion_id"
         ],
-        "reference_table_name": "Promotions",
+        "reference_table_name": "promotions",
         "reference_column_names": [
             "id"
         ]
     },
     {
-        "table_name": "Cards",
+        "table_name": "cards",
         "column_names": [
             "event_id"
         ],
-        "reference_table_name": "Events",
+        "reference_table_name": "events",
         "reference_column_names": [
             "id"
         ]
     },
     {
-        "table_name": "Matches",
+        "table_name": "matches",
         "column_names": [
             "card_id"
         ],
-        "reference_table_name": "Cards",
+        "reference_table_name": "cards",
         "reference_column_names": [
             "id"
         ]
     },
     {
-        "table_name": "Matches",
+        "table_name": "matches",
         "column_names": [
             "winner_id"
         ],
-        "reference_table_name": "Wrestlers",
+        "reference_table_name": "wrestlers",
         "reference_column_names": [
             "id"
         ]
     },
     {
-        "table_name": "Matches",
+        "table_name": "matches",
         "column_names": [
             "loser_id"
         ],
-        "reference_table_name": "Wrestlers",
+        "reference_table_name": "wrestlers",
         "reference_column_names": [
             "id"
         ]
     },
     {
-        "table_name": "Matches",
+        "table_name": "matches",
         "column_names": [
             "title_id"
         ],
-        "reference_table_name": "Belts",
+        "reference_table_name": "belts",
         "reference_column_names": [
             "id"
         ]

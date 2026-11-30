@@ -1,0 +1,35 @@
+[
+    [
+        "orders",
+        "marketstats",
+        "marketdata"
+    ],
+    [
+        "orders",
+        "orderexecutions"
+    ],
+    [
+        "marketstats",
+        "riskandmargin"
+    ],
+    [
+        "orders",
+        "accountbalances",
+        "riskandmargin"
+    ],
+    [
+        "analyticsindicators",
+        "marketdata"
+    ],
+    [
+        "orders",
+        "effective_leverage_view",
+        "accountbalances",
+        "riskandmargin"
+    ],
+    [
+        "orders",
+        "whale_orders",
+        "marketdata"
+    ]
+]

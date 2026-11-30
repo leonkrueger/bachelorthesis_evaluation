@@ -1,112 +1,112 @@
 [
     {
-        "table_name": "Album",
+        "table_name": "album",
         "column_names": [
-            "ArtistId"
+            "artistid"
         ],
-        "reference_table_name": "Artist",
+        "reference_table_name": "artist",
         "reference_column_names": [
-            "ArtistId"
+            "artistid"
         ]
     },
     {
-        "table_name": "Customer",
+        "table_name": "customer",
         "column_names": [
-            "SupportRepId"
+            "supportrepid"
         ],
-        "reference_table_name": "Employee",
+        "reference_table_name": "employee",
         "reference_column_names": [
-            "EmployeeId"
+            "employeeid"
         ]
     },
     {
-        "table_name": "Employee",
+        "table_name": "employee",
         "column_names": [
-            "ReportsTo"
+            "reportsto"
         ],
-        "reference_table_name": "Employee",
+        "reference_table_name": "employee",
         "reference_column_names": [
-            "EmployeeId"
+            "employeeid"
         ]
     },
     {
-        "table_name": "Invoice",
+        "table_name": "invoice",
         "column_names": [
-            "CustomerId"
+            "customerid"
         ],
-        "reference_table_name": "Customer",
+        "reference_table_name": "customer",
         "reference_column_names": [
-            "CustomerId"
+            "customerid"
         ]
     },
     {
-        "table_name": "InvoiceLine",
+        "table_name": "invoiceline",
         "column_names": [
-            "InvoiceId"
+            "invoiceid"
         ],
-        "reference_table_name": "Invoice",
+        "reference_table_name": "invoice",
         "reference_column_names": [
-            "InvoiceId"
+            "invoiceid"
         ]
     },
     {
-        "table_name": "InvoiceLine",
+        "table_name": "invoiceline",
         "column_names": [
-            "TrackId"
+            "trackid"
         ],
-        "reference_table_name": "Track",
+        "reference_table_name": "track",
         "reference_column_names": [
-            "TrackId"
+            "trackid"
         ]
     },
     {
-        "table_name": "PlaylistTrack",
+        "table_name": "playlisttrack",
         "column_names": [
-            "PlaylistId"
+            "playlistid"
         ],
-        "reference_table_name": "Playlist",
+        "reference_table_name": "playlist",
         "reference_column_names": [
-            "PlaylistId"
+            "playlistid"
         ]
     },
     {
-        "table_name": "PlaylistTrack",
+        "table_name": "playlisttrack",
         "column_names": [
-            "TrackId"
+            "trackid"
         ],
-        "reference_table_name": "Track",
+        "reference_table_name": "track",
         "reference_column_names": [
-            "TrackId"
+            "trackid"
         ]
     },
     {
-        "table_name": "Track",
+        "table_name": "track",
         "column_names": [
-            "AlbumId"
+            "albumid"
         ],
-        "reference_table_name": "Album",
+        "reference_table_name": "album",
         "reference_column_names": [
-            "AlbumId"
+            "albumid"
         ]
     },
     {
-        "table_name": "Track",
+        "table_name": "track",
         "column_names": [
-            "GenreId"
+            "genreid"
         ],
-        "reference_table_name": "Genre",
+        "reference_table_name": "genre",
         "reference_column_names": [
-            "GenreId"
+            "genreid"
         ]
     },
     {
-        "table_name": "Track",
+        "table_name": "track",
         "column_names": [
-            "MediaTypeId"
+            "mediatypeid"
         ],
-        "reference_table_name": "MediaType",
+        "reference_table_name": "mediatype",
         "reference_column_names": [
-            "MediaTypeId"
+            "mediatypeid"
         ]
     }
 ]

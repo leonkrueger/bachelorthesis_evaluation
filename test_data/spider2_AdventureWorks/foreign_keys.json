@@ -100,9 +100,9 @@
         ]
     },
     {
-        "table_name": "SalesPersonQuotaHistory",
+        "table_name": "salespersonquotahistory",
         "column_names": [
-            "BusinessEntityID"
+            "businessentityid"
         ],
         "reference_table_name": "salesperson",
         "reference_column_names": [

@@ -6,12 +6,12 @@ CREATE TABLE `conway_gen_zero`
 `y` BIGINT,
 `alive` BIGINT);
 CREATE TABLE `web_devices`
-(`day` PRIMARY,
+(`day` VARCHAR(1023),
 `pc` BIGINT,
 `tablet` BIGINT,
 `phone` BIGINT);
 CREATE TABLE `web_demographics`
-(`day` PRIMARY,
+(`day` VARCHAR(1023),
 `m_tw_cnt` BIGINT,
 `m_tw_qty` BIGINT,
 `m_fb_cnt` BIGINT,
@@ -91,8 +91,7 @@ CREATE TABLE `web_pages`
 CREATE TABLE `monthly_sales`
 (`product_id` BIGINT,
 `mth` VARCHAR(1023),
-`qty` BIGINT,
-`CHECK` ();
+`qty` BIGINT);
 CREATE TABLE `purchases`
 (`id` BIGINT,
 `purchased` VARCHAR(1023),
@@ -113,8 +112,7 @@ CREATE TABLE `orderlines`
 CREATE TABLE `monthly_budget`
 (`product_id` BIGINT,
 `mth` VARCHAR(1023),
-`qty` DOUBLE,
-`CHECK` ();
+`qty` DOUBLE);
 CREATE TABLE `product_minimums`
 (`product_id` BIGINT,
 `qty_minimum` DOUBLE,
@@ -161,8 +159,7 @@ CREATE TABLE `picking_log`
 `log_time` VARCHAR(1023),
 `activity` VARCHAR(1023),
 `location_id` BIGINT,
-`pickline_no` BIGINT,
-`CHECK` ();
+`pickline_no` BIGINT);
 INSERT INTO customers VALUES(50042,'The White Hart');
 INSERT INTO customers VALUES(50741,'Hygge og Humle');
 INSERT INTO customers VALUES(51007,'Boom Beer Bar');

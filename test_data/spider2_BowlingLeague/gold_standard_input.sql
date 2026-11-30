@@ -1,47 +1,47 @@
-CREATE TABLE `Match_Games`
-(`MatchID` BIGINT,
-`GameNumber` BIGINT,
-`WinningTeamID` BIGINT);
-CREATE TABLE `Teams`
-(`TeamID` BIGINT,
-`TeamName` VARCHAR(1023),
-`CaptainID` BIGINT);
-CREATE TABLE `Tournaments`
-(`TourneyID` BIGINT,
-`TourneyDate` DATE,
-`TourneyLocation` VARCHAR(1023));
-CREATE TABLE `WAZips`
-(`ZIP` VARCHAR(1023),
-`City` VARCHAR(1023),
-`State` VARCHAR(1023));
-CREATE TABLE `Bowlers`
-(`BowlerID` BIGINT,
-`BowlerLastName` VARCHAR(1023),
-`BowlerFirstName` VARCHAR(1023),
-`BowlerMiddleInit` VARCHAR(1023),
-`BowlerAddress` VARCHAR(1023),
-`BowlerCity` VARCHAR(1023),
-`BowlerState` VARCHAR(1023),
-`BowlerZip` VARCHAR(1023),
-`BowlerPhoneNumber` VARCHAR(1023),
-`TeamID` BIGINT,
-`BowlerTotalPins` BIGINT,
-`BowlerGamesBowled` BIGINT,
-`BowlerCurrentAverage` BIGINT,
-`BowlerCurrentHcp` BIGINT);
-CREATE TABLE `Tourney_Matches`
-(`MatchID` BIGINT,
-`TourneyID` BIGINT,
-`Lanes` VARCHAR(1023),
-`OddLaneTeamID` BIGINT,
-`EvenLaneTeamID` BIGINT);
-CREATE TABLE `Bowler_Scores`
-(`MatchID` BIGINT,
-`GameNumber` BIGINT,
-`BowlerID` BIGINT,
-`RawScore` BIGINT,
-`HandiCapScore` BIGINT,
-`WonGame` BIGINT);
+CREATE TABLE `match_games`
+(`matchid` BIGINT,
+`gamenumber` BIGINT,
+`winningteamid` BIGINT);
+CREATE TABLE `teams`
+(`teamid` BIGINT,
+`teamname` VARCHAR(1023),
+`captainid` BIGINT);
+CREATE TABLE `tournaments`
+(`tourneyid` BIGINT,
+`tourneydate` DATE,
+`tourneylocation` VARCHAR(1023));
+CREATE TABLE `wazips`
+(`zip` VARCHAR(1023),
+`city` VARCHAR(1023),
+`state` VARCHAR(1023));
+CREATE TABLE `bowlers`
+(`bowlerid` BIGINT,
+`bowlerlastname` VARCHAR(1023),
+`bowlerfirstname` VARCHAR(1023),
+`bowlermiddleinit` VARCHAR(1023),
+`bowleraddress` VARCHAR(1023),
+`bowlercity` VARCHAR(1023),
+`bowlerstate` VARCHAR(1023),
+`bowlerzip` VARCHAR(1023),
+`bowlerphonenumber` VARCHAR(1023),
+`teamid` BIGINT,
+`bowlertotalpins` BIGINT,
+`bowlergamesbowled` BIGINT,
+`bowlercurrentaverage` BIGINT,
+`bowlercurrenthcp` BIGINT);
+CREATE TABLE `tourney_matches`
+(`matchid` BIGINT,
+`tourneyid` BIGINT,
+`lanes` VARCHAR(1023),
+`oddlaneteamid` BIGINT,
+`evenlaneteamid` BIGINT);
+CREATE TABLE `bowler_scores`
+(`matchid` BIGINT,
+`gamenumber` BIGINT,
+`bowlerid` BIGINT,
+`rawscore` BIGINT,
+`handicapscore` BIGINT,
+`wongame` BIGINT);
 INSERT INTO match_games VALUES(2,2,4);
 INSERT INTO match_games VALUES(5,1,3);
 INSERT INTO match_games VALUES(47,3,8);

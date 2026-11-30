@@ -1,78 +1,78 @@
-CREATE TABLE `Artist`
-(`ArtistId` BIGINT,
-`Name` VARCHAR(1023));
-CREATE TABLE `Genre`
-(`GenreId` BIGINT,
-`Name` VARCHAR(1023));
-CREATE TABLE `MediaType`
-(`MediaTypeId` BIGINT,
-`Name` VARCHAR(1023));
-CREATE TABLE `Playlist`
-(`PlaylistId` BIGINT,
-`Name` VARCHAR(1023));
-CREATE TABLE `Album`
-(`AlbumId` BIGINT,
-`Title` VARCHAR(1023),
-`ArtistId` BIGINT);
-CREATE TABLE `Track`
-(`TrackId` BIGINT,
-`Name` VARCHAR(1023),
-`AlbumId` BIGINT,
-`MediaTypeId` BIGINT,
-`GenreId` BIGINT,
-`Composer` VARCHAR(1023),
-`Milliseconds` BIGINT,
-`Bytes` BIGINT,
-`UnitPrice` DOUBLE);
-CREATE TABLE `PlaylistTrack`
-(`PlaylistId` BIGINT,
-`TrackId` BIGINT);
-CREATE TABLE `Customer`
-(`CustomerId` BIGINT,
-`FirstName` VARCHAR(1023),
-`LastName` VARCHAR(1023),
-`Company` VARCHAR(1023),
-`Address` VARCHAR(1023),
-`City` VARCHAR(1023),
-`State` VARCHAR(1023),
-`Country` VARCHAR(1023),
-`PostalCode` VARCHAR(1023),
-`Phone` VARCHAR(1023),
-`Fax` VARCHAR(1023),
-`Email` VARCHAR(1023),
-`SupportRepId` BIGINT);
-CREATE TABLE `Employee`
-(`EmployeeId` BIGINT,
-`LastName` VARCHAR(1023),
-`FirstName` VARCHAR(1023),
-`Title` VARCHAR(1023),
-`ReportsTo` BIGINT,
-`BirthDate` DATETIME,
-`HireDate` DATETIME,
-`Address` VARCHAR(1023),
-`City` VARCHAR(1023),
-`State` VARCHAR(1023),
-`Country` VARCHAR(1023),
-`PostalCode` VARCHAR(1023),
-`Phone` VARCHAR(1023),
-`Fax` VARCHAR(1023),
-`Email` VARCHAR(1023));
-CREATE TABLE `Invoice`
-(`InvoiceId` BIGINT,
-`CustomerId` BIGINT,
-`InvoiceDate` DATETIME,
-`BillingAddress` VARCHAR(1023),
-`BillingCity` VARCHAR(1023),
-`BillingState` VARCHAR(1023),
-`BillingCountry` VARCHAR(1023),
-`BillingPostalCode` VARCHAR(1023),
-`Total` DOUBLE);
-CREATE TABLE `InvoiceLine`
-(`InvoiceLineId` BIGINT,
-`InvoiceId` BIGINT,
-`TrackId` BIGINT,
-`UnitPrice` DOUBLE,
-`Quantity` BIGINT);
+CREATE TABLE `artist`
+(`artistid` BIGINT,
+`name` VARCHAR(1023));
+CREATE TABLE `genre`
+(`genreid` BIGINT,
+`name` VARCHAR(1023));
+CREATE TABLE `mediatype`
+(`mediatypeid` BIGINT,
+`name` VARCHAR(1023));
+CREATE TABLE `playlist`
+(`playlistid` BIGINT,
+`name` VARCHAR(1023));
+CREATE TABLE `album`
+(`albumid` BIGINT,
+`title` VARCHAR(1023),
+`artistid` BIGINT);
+CREATE TABLE `track`
+(`trackid` BIGINT,
+`name` VARCHAR(1023),
+`albumid` BIGINT,
+`mediatypeid` BIGINT,
+`genreid` BIGINT,
+`composer` VARCHAR(1023),
+`milliseconds` BIGINT,
+`bytes` BIGINT,
+`unitprice` DOUBLE);
+CREATE TABLE `playlisttrack`
+(`playlistid` BIGINT,
+`trackid` BIGINT);
+CREATE TABLE `customer`
+(`customerid` BIGINT,
+`firstname` VARCHAR(1023),
+`lastname` VARCHAR(1023),
+`company` VARCHAR(1023),
+`address` VARCHAR(1023),
+`city` VARCHAR(1023),
+`state` VARCHAR(1023),
+`country` VARCHAR(1023),
+`postalcode` VARCHAR(1023),
+`phone` VARCHAR(1023),
+`fax` VARCHAR(1023),
+`email` VARCHAR(1023),
+`supportrepid` BIGINT);
+CREATE TABLE `employee`
+(`employeeid` BIGINT,
+`lastname` VARCHAR(1023),
+`firstname` VARCHAR(1023),
+`title` VARCHAR(1023),
+`reportsto` BIGINT,
+`birthdate` DATETIME,
+`hiredate` DATETIME,
+`address` VARCHAR(1023),
+`city` VARCHAR(1023),
+`state` VARCHAR(1023),
+`country` VARCHAR(1023),
+`postalcode` VARCHAR(1023),
+`phone` VARCHAR(1023),
+`fax` VARCHAR(1023),
+`email` VARCHAR(1023));
+CREATE TABLE `invoice`
+(`invoiceid` BIGINT,
+`customerid` BIGINT,
+`invoicedate` DATETIME,
+`billingaddress` VARCHAR(1023),
+`billingcity` VARCHAR(1023),
+`billingstate` VARCHAR(1023),
+`billingcountry` VARCHAR(1023),
+`billingpostalcode` VARCHAR(1023),
+`total` DOUBLE);
+CREATE TABLE `invoiceline`
+(`invoicelineid` BIGINT,
+`invoiceid` BIGINT,
+`trackid` BIGINT,
+`unitprice` DOUBLE,
+`quantity` BIGINT);
 INSERT INTO artist VALUES(33,'Luiz Melodia');
 INSERT INTO artist VALUES(135,'System Of A Down');
 INSERT INTO artist VALUES(264,'Kent Nagano and Orchestre de l''Opéra de Lyon');

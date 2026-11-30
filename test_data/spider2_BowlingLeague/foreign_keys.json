@@ -1,64 +1,64 @@
 [
     {
-        "table_name": "Bowler_Scores",
+        "table_name": "bowler_scores",
         "column_names": [
-            "BowlerID"
+            "bowlerid"
         ],
-        "reference_table_name": "Bowlers",
+        "reference_table_name": "bowlers",
         "reference_column_names": [
-            "BowlerID"
+            "bowlerid"
         ]
     },
     {
-        "table_name": "Bowler_Scores",
+        "table_name": "bowler_scores",
         "column_names": [
-            "MatchID",
-            "GameNumber"
+            "matchid",
+            "gamenumber"
         ],
-        "reference_table_name": "Match_Games",
+        "reference_table_name": "match_games",
         "reference_column_names": [
-            "MatchID",
-            "GameNumber"
+            "matchid",
+            "gamenumber"
         ]
     },
     {
-        "table_name": "Bowlers",
+        "table_name": "bowlers",
         "column_names": [
-            "TeamID"
+            "teamid"
         ],
-        "reference_table_name": "Teams",
+        "reference_table_name": "teams",
         "reference_column_names": [
-            "TeamID"
+            "teamid"
         ]
     },
     {
-        "table_name": "Tourney_Matches",
+        "table_name": "tourney_matches",
         "column_names": [
-            "EvenLaneTeamID"
+            "evenlaneteamid"
         ],
-        "reference_table_name": "Teams",
+        "reference_table_name": "teams",
         "reference_column_names": [
-            "TeamID"
+            "teamid"
         ]
     },
     {
-        "table_name": "Tourney_Matches",
+        "table_name": "tourney_matches",
         "column_names": [
-            "OddLaneTeamID"
+            "oddlaneteamid"
         ],
-        "reference_table_name": "Teams",
+        "reference_table_name": "teams",
         "reference_column_names": [
-            "TeamID"
+            "teamid"
         ]
     },
     {
-        "table_name": "Tourney_Matches",
+        "table_name": "tourney_matches",
         "column_names": [
-            "TourneyID"
+            "tourneyid"
         ],
-        "reference_table_name": "Tournaments",
+        "reference_table_name": "tournaments",
         "reference_column_names": [
-            "TourneyID"
+            "tourneyid"
         ]
     }
 ]

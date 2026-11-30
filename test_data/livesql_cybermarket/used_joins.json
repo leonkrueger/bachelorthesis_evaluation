@@ -1,0 +1,24 @@
+[
+    [
+        "riskanalysis",
+        "transactions"
+    ],
+    [
+        "vendors",
+        "markets"
+    ],
+    [
+        "markets",
+        "transactions"
+    ],
+    [
+        "investigation",
+        "riskanalysis",
+        "markets",
+        "transactions"
+    ],
+    [
+        "riskanalysis",
+        "security_alerts"
+    ]
+]

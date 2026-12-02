@@ -14,17 +14,17 @@ from util.insert_parser import parse_insert
 from util.make_adjustment import make_adjustment
 from util.processing_utils import insert_to_string, is_usable_value
 
-folder = "data"
+folder = "test_data"
 
 random = Random()
 
 with open(
-    os.path.join("data", "table_synonyms.json"), encoding="utf-8"
+    os.path.join(folder, "table_synonyms.json"), encoding="utf-8"
 ) as synonyms_file:
     table_synonyms = json.load(synonyms_file)
 
 with open(
-    os.path.join("data", "column_synonyms.json"), encoding="utf-8"
+    os.path.join(folder, "column_synonyms.json"), encoding="utf-8"
 ) as synonyms_file:
     column_synonyms = json.load(synonyms_file)
 
@@ -36,6 +36,7 @@ def create_experiment(
     strategies: list[str],
     inserts: list[dict[str, Any]],
     predefined_database_schema: bool,
+    foreign_keys: list[dict[str, Any]],
 ) -> None:
     adjustment_combinations = {"": inserts}
 
@@ -46,6 +47,8 @@ def create_experiment(
             adjustment_combinations,
             table_synonyms[database_name],
             column_synonyms[database_name],
+            foreign_keys,
+            None,
         )
 
     for name, inserts in adjustment_combinations.items():
@@ -91,6 +94,14 @@ if __name__ == "__main__":
             ]
         random.shuffle(inserts)
 
+        if os.path.exists(os.path.join(subfolder, "foreign_keys.json")):
+            with open(
+                os.path.join(subfolder, "foreign_keys.json"), encoding="utf-8"
+            ) as foreign_keys_file:
+                foreign_keys = json.load(foreign_keys_file)
+        else:
+            foreign_keys = []
+
         # Remove all NULL-values from inserts
         for insert in inserts:
             # SQLite produces a separate statement for each row
@@ -127,4 +138,5 @@ if __name__ == "__main__":
                 experiment["strategies"],
                 inserts,
                 experiment.get("predefined_database_schema", False),
+                foreign_keys,
             )

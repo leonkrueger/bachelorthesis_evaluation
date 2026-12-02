@@ -7,8 +7,9 @@ class Adjustments(Enum):
     USE_SYNONYMS = 3
     USE_TABLE_SYNONYMS = 4
     USE_COLUMN_SYNONYMS = 5
-    COMBINE_INSERTS = 6
+    BATCH_INSERTS = 6
     SHUFFLE_COLUMNS = 7
+    JOIN_INSERTS = 8
 
 
 # Dictionary defines the different experiments
@@ -71,82 +72,85 @@ EXPERIMENTS = {
     #         "Llama3_not_finetuned",
     #     ],
     # },
-    "paper_evaluation": {
-        "adjustments": [
-            (Adjustments.DELETE_COLUMN, [0.2]),
-            (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
-            (Adjustments.DELETE_TABLE, [0.5]),
-            (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
-        ],
-        "strategies": [
-            "Llama3_not_finetuned",
-            "Llama3_finetuned_dc",
-            "Llama3_3_not_finetuned",
-            "justine_v0",
-            "justine_optimization_1",
-            "justine_optimization_2",
-            "justine_optimization_3",
-            "justine_optimization_4",
-        ],
-    },
-    "paper_evaluation_w_schema": {
-        "adjustments": [
-            (Adjustments.DELETE_COLUMN, [0.2]),
-            (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
-            (Adjustments.DELETE_TABLE, [0.5]),
-            (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
-        ],
-        "strategies": [
-            "justine_v0",
-            "justine_optimization_2",
-        ],
-    },
-    "batch_insertion": {
-        "adjustments": [
-            (Adjustments.COMBINE_INSERTS, [0.8], (5, 10)),
-            (Adjustments.DELETE_COLUMN, [0.2]),
-            (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
-            (Adjustments.DELETE_TABLE, [0.5]),
-            (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
-        ],
-        "strategies": [
-            "justine_3_3_retry_with_feedback_two_shot",
-        ],
-    },
-    "shuffled_columns": {
-        "adjustments": [
-            (Adjustments.SHUFFLE_COLUMNS, []),
-            (Adjustments.DELETE_COLUMN, [0.2]),
-            (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
-            (Adjustments.DELETE_TABLE, [0.5]),
-            (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
-        ],
-        "strategies": [
-            "justine_3_3_retry_with_feedback_two_shot",
-        ],
-    },
-    "batch_shuffled_columns": {
-        "adjustments": [
-            (Adjustments.SHUFFLE_COLUMNS, []),
-            (Adjustments.COMBINE_INSERTS, [0.8], (5, 10)),
-            (Adjustments.DELETE_COLUMN, [0.2]),
-            (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
-            (Adjustments.DELETE_TABLE, [0.5]),
-            (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
-        ],
-        "strategies": [
-            "justine_3_3_retry_with_feedback_two_shot",
-        ],
-    },
+    # "paper_evaluation": {
+    #     "adjustments": [
+    #         (Adjustments.DELETE_COLUMN, [0.2]),
+    #         (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
+    #         (Adjustments.DELETE_TABLE, [0.5]),
+    #         (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
+    #     ],
+    #     "strategies": [
+    #         "Llama3_not_finetuned",
+    #         "Llama3_finetuned_dc",
+    #         "Llama3_3_not_finetuned",
+    #         "justine_v0",
+    #         "justine_optimization_1",
+    #         "justine_optimization_2",
+    #         "justine_optimization_3",
+    #         "justine_optimization_4",
+    #     ],
+    # },
+    # "paper_evaluation_w_schema": {
+    #     "adjustments": [
+    #         (Adjustments.DELETE_COLUMN, [0.2]),
+    #         (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
+    #         (Adjustments.DELETE_TABLE, [0.5]),
+    #         (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
+    #     ],
+    #     "strategies": [
+    #         "justine_v0",
+    #         "justine_optimization_2",
+    #     ],
+    # },
+    # "batch_insertion": {
+    #     "adjustments": [
+    #         (Adjustments.COMBINE_INSERTS, [0.8], (5, 10)),
+    #         (Adjustments.DELETE_COLUMN, [0.2]),
+    #         (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
+    #         (Adjustments.DELETE_TABLE, [0.5]),
+    #         (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
+    #     ],
+    #     "strategies": [
+    #         "justine_3_3_retry_with_feedback_two_shot",
+    #     ],
+    # },
+    # "shuffled_columns": {
+    #     "adjustments": [
+    #         (Adjustments.SHUFFLE_COLUMNS, []),
+    #         (Adjustments.DELETE_COLUMN, [0.2]),
+    #         (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
+    #         (Adjustments.DELETE_TABLE, [0.5]),
+    #         (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
+    #     ],
+    #     "strategies": [
+    #         "justine_3_3_retry_with_feedback_two_shot",
+    #     ],
+    # },
+    # "batch_shuffled_columns": {
+    #     "adjustments": [
+    #         (Adjustments.SHUFFLE_COLUMNS, []),
+    #         (Adjustments.COMBINE_INSERTS, [0.8], (5, 10)),
+    #         (Adjustments.DELETE_COLUMN, [0.2]),
+    #         (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
+    #         (Adjustments.DELETE_TABLE, [0.5]),
+    #         (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
+    #     ],
+    #     "strategies": [
+    #         "justine_3_3_retry_with_feedback_two_shot",
+    #     ],
+    # },
     "thesis_base_evaluation": {
         "adjustments": [
             (Adjustments.SHUFFLE_COLUMNS, []),
-            (Adjustments.COMBINE_INSERTS, [0.5], (5, 10)),
+            (Adjustments.BATCH_INSERTS, [0.5], (5, 10)),
             (Adjustments.DELETE_COLUMN, [0.3]),
             (Adjustments.USE_COLUMN_SYNONYMS, [0.5]),
             (Adjustments.DELETE_TABLE, [0.5]),
             (Adjustments.USE_TABLE_SYNONYMS, [0.6]),
-        ]
+        ],
+        "strategies": [
+            "justine_3_3_retry_with_feedback_two_shot",
+        ],
     },
 }
 

@@ -1,6 +1,5 @@
 """
 Creates the data used for the generation of synonyms.
-``data_source`` attribute specifies for which databases synonyms should be created and can be either "fine_tuning" or "evaluation".
 ``table_or_column`` attribute specified if the synonyms should be created for the tables or columns and can be either "table" or "column".
 """
 
@@ -13,8 +12,8 @@ from random import Random
 from util.insert_parser import parse_insert
 from util.processing_utils import get_data_from_create_table, insert_to_string
 
-data_source = "fine_tuning"
-table_or_column = "table"
+folder = "test_data"
+table_or_column = "column"
 
 random = Random()
 
@@ -39,19 +38,19 @@ def get_data_for_one_database(
                 insert = insert.strip()
 
                 if insert.startswith("CREATE TABLE"):
-                    _, table_name, _, column_data = get_data_from_create_table(
+                    _, table_name, _, column_data, _ = get_data_from_create_table(
                         insert, use_mysql_quotes=False
                     )
                     columns = [column[0] for column in column_data]
                     database_state[table_name] = columns
 
                 if insert.startswith("INSERT"):
-                    inserts[table_name].append(insert)
+                    inserts[insert.split()[2]].append(insert)
 
         for table_name, table_inserts in inserts.items():
             # Sample data point from all inserts
             table_inserts = [insert for insert in table_inserts if len(insert) < 2000]
-            inserts = random.choices(table_inserts, k=min(3, len(table_inserts)))
+            inserts = random.choices(table_inserts, k=min(5, len(table_inserts)))
             inserts_as_str = []
             for insert in inserts:
                 parsed_insert = parse_insert(insert)
@@ -85,52 +84,20 @@ def get_data_for_one_database(
     return data
 
 
-def get_data_for_data_source(folder: str) -> list[dict[str, str]]:
-    data = []
-    for path in os.listdir(folder):
-        database_file_path = os.path.join(folder, path)
-        if (
-            not os.path.isfile(database_file_path)
-            or not path.endswith(".sql")
-            or path == "gold_standard_input.sql"
-            or path == "inserts_only.sql"
-        ):
-            continue
-
-        data.extend(get_data_for_one_database(database_file_path, path[:-4]))
-    return data
-
-
 if __name__ == "__main__":
-    if data_source != "fine_tuning" and data_source != "evaluation":
-        raise AttributeError()
     if table_or_column != "table" and table_or_column != "column":
         raise AttributeError()
 
-    if data_source == "fine_tuning":
-        folders = [
-            os.path.join("fine_tuning", "databases"),
-            os.path.join("fine_tuning", "validation_databases"),
-        ]
-    elif data_source == "evaluation":
-        folders = [
-            os.path.join("data", folder)
-            for folder in os.listdir("data")
-            if folder != "evaluation" and os.path.isdir(os.path.join("data", folder))
-        ]
-
-    data_sources = ["bird", "spider", "wikidb"]
     data = []
-    for folder in folders:
-        if data_source == "fine_tuning":
-            for data_source in data_sources:
-                subfolder = os.path.join(folder, data_source)
-                data.extend(get_data_for_data_source(subfolder))
-        elif data_source == "evaluation":
-            data.extend(get_data_for_data_source(folder))
+    for db in os.listdir(folder):
+        db_path = os.path.join(folder, db, "gold_standard_input.sql")
+        if not os.path.isfile(db_path):
+            continue
+
+        data.extend(get_data_for_one_database(db_path, "_".join(db.split("_")[1:])))
 
     with open(
-        os.path.join("data", f"{table_or_column}_synonym_generation_data.json"),
+        os.path.join(folder, f"{table_or_column}_synonym_generation_data.json"),
         mode="w",
         encoding="utf-8",
     ) as data_file:

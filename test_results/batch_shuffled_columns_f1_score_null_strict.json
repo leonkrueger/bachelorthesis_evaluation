@@ -1,0 +1,122 @@
+{
+    "spider2_complex_oracle": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.7721366966073561
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_fake": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.8334418064622823
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_credit": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.7133422024749895
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_sqlite-sakila": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.916052865317118
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_crypto": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.8234831537551335
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_vaccine": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.7366152411004336
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_music": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.9547195966653702
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_WWE": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.6823563476921009
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_museum": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.7252501622350017
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_cybermarket": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.8210422834393737
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_virtual": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.8365497388345656
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_delivery_center": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.7749083723677349
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_AdventureWorks": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.7799731840804889
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_polar": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.7927884818372738
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_BowlingLeague": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.8339719706471612
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_Baseball": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.8097950660450661
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_northwind": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.8636005000258394
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_solar": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.8574291858440295
+        },
+        "gold_standard": 1.0
+    },
+    "livesql_alien": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.6476470142364275
+        },
+        "gold_standard": 1.0
+    },
+    "spider2_oracle_sql": {
+        "justine_3_3_retry_with_feedback_two_shot": {
+            "0.8_0.2_0.375_0.5_0.5": 0.7473282543604054
+        },
+        "gold_standard": 1.0
+    }
+}

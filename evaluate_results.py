@@ -24,7 +24,8 @@ from util.evaluation.number_of_entities import (
 )
 from util.evaluation.sparsity import SparsityEvaluation
 
-folder = "data"
+folder = "test_data"
+results_folder = "test_results"
 
 write_averages_per_strategy = False
 
@@ -60,7 +61,7 @@ def write_averages(
                 )[-1][strategy].keys()
             }
 
-            strategy_evaluation_folder = os.path.join("results", strategy)
+            strategy_evaluation_folder = os.path.join(results_folder, strategy)
             os.makedirs(strategy_evaluation_folder, exist_ok=True)
 
             with open(
@@ -99,7 +100,9 @@ def evaluate_experiment_on_one_database(
         if not path.startswith("justine_3_3"):
             continue
 
-        ignore_existing_results = ignore_existing_results or False # path == "justine_3_3_retry_with_feedback_old_db_prompt"
+        ignore_existing_results = (
+            ignore_existing_results or False
+        )  # path == "justine_3_3_retry_with_feedback_old_db_prompt"
 
         # Skip if results for this strategy already exist and are complete
         if not ignore_existing_results and path in results and results[path]:
@@ -143,7 +146,7 @@ def evaluate_experiment(
     experiment_name: str,
 ) -> None:
     output_file_path = os.path.join(
-        "results", f"{experiment_name}_{evaluation.get_filename()}.json"
+        results_folder, f"{experiment_name}_{evaluation.get_filename()}.json"
     )
     os.makedirs(os.path.dirname(output_file_path), exist_ok=True)
 
@@ -173,7 +176,7 @@ def evaluate_experiment(
                 continue
             gold_standard = json.loads(file_content)
 
-        ignore_existing_results = experiment_name == "paper_evaluation"
+        ignore_existing_results = False  # experiment_name == "paper_evaluation"
 
         # Pass existing results to avoid re-calculation
         db_results = evaluate_experiment_on_one_database(

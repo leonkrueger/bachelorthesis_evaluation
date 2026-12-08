@@ -63,31 +63,6 @@
         "account"
     ],
     [
-        "networkmetrics",
-        "technicalinfo",
-        "sessionbehavior",
-        "profile",
-        "v_account_technical_evasion_risk",
-        "account"
-    ],
-    [
-        "mv_account_influence_rank",
-        "moderationaction",
-        "networkmetrics",
-        "contentbehavior",
-        "sessionbehavior",
-        "profile",
-        "account"
-    ],
-    [
-        "audit_amplification_networks",
-        "moderationaction",
-        "contentbehavior",
-        "sessionbehavior",
-        "profile",
-        "account"
-    ],
-    [
         "moderationaction",
         "securitydetection",
         "contentbehavior",
@@ -98,7 +73,6 @@
     [
         "messaginganalysis",
         "moderationaction",
-        "contentbehavior",
-        "calculate_csi_view"
+        "contentbehavior"
     ]
 ]

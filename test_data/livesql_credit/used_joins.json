@@ -33,14 +33,5 @@
         "credit_and_compliance",
         "core_record",
         "credit_accounts_and_history"
-    ],
-    [
-        "expenses_and_assets",
-        "employment_and_income",
-        "temp_table"
-    ],
-    [
-        "employment_and_income",
-        "temp_table"
     ]
 ]

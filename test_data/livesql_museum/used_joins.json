@@ -47,20 +47,6 @@
         "artifactscore"
     ],
     [
-        "environmentalreadingscore_partitioned",
-        "environmentalreadingscore_2024",
-        "environmentalreadingscore_2025",
-        "environmentalreadingscore_2023"
-    ],
-    [
-        "artifactratings_temp",
-        "artifactscore"
-    ],
-    [
-        "artifactratings",
-        "artifactratings_temp"
-    ],
-    [
         "artifactsecurityaccess",
         "artifactscore"
     ]

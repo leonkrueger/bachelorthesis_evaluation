@@ -33,22 +33,8 @@
         "panel"
     ],
     [
-        "vw_panel_efficiency",
-        "environment",
-        "performance",
-        "panel"
-    ],
-    [
         "panel",
         "alerts",
         "plant"
-    ],
-    [
-        "panel_temp",
-        "plant"
-    ],
-    [
-        "panel",
-        "panel_temp"
     ]
 ]

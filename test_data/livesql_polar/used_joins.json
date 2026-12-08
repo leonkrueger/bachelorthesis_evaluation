@@ -32,9 +32,5 @@
         "cabinenvironment",
         "equipment",
         "thermalsolarwindandgrid"
-    ],
-    [
-        "waterandwaste",
-        "water_management_view"
     ]
 ]

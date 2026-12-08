@@ -28,11 +28,5 @@
     [
         "telescopes",
         "observatories"
-    ],
-    [
-        "telescopes",
-        "signals",
-        "observatories",
-        "vw_observation_quality"
     ]
 ]

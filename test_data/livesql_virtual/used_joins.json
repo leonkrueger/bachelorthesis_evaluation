@@ -60,24 +60,5 @@
         "fans",
         "interactions",
         "loyaltyandachievements"
-    ],
-    [
-        "engagement",
-        "calculate_fei_example"
-    ],
-    [
-        "engagement",
-        "preferencesandsettings",
-        "churn_notifications",
-        "retentionandinfluence",
-        "membershipandspending",
-        "fans"
-    ],
-    [
-        "engagement",
-        "churn_notifications",
-        "retentionandinfluence",
-        "membershipandspending",
-        "fans"
     ]
 ]

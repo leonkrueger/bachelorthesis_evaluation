@@ -20,16 +20,5 @@
     [
         "analyticsindicators",
         "marketdata"
-    ],
-    [
-        "orders",
-        "effective_leverage_view",
-        "accountbalances",
-        "riskandmargin"
-    ],
-    [
-        "orders",
-        "whale_orders",
-        "marketdata"
     ]
 ]

@@ -10,6 +10,7 @@ class Adjustments(Enum):
     BATCH_INSERTS = 6
     SHUFFLE_COLUMNS = 7
     JOIN_INSERTS = 8
+    REMOVE_JOIN_NAMES = 9
 
 
 # Dictionary defines the different experiments
@@ -129,29 +130,27 @@ EXPERIMENTS = {
     # "batch_shuffled_columns": {
     #     "adjustments": [
     #         (Adjustments.SHUFFLE_COLUMNS, []),
-    #         (Adjustments.COMBINE_INSERTS, [0.8], (5, 10)),
+    #         (Adjustments.BATCH_INSERTS, [0.8], (5, 10)),
     #         (Adjustments.DELETE_COLUMN, [0.2]),
     #         (Adjustments.USE_COLUMN_SYNONYMS, [0.375]),
     #         (Adjustments.DELETE_TABLE, [0.5]),
     #         (Adjustments.USE_TABLE_SYNONYMS, [0.5]),
     #     ],
+    #     "strategies": ["justine_3_3_retry_with_feedback_two_shot", "gpt-6-luna"],
+    # },
+    # "thesis_base_evaluation": {
+    #     "adjustments": [
+    #         (Adjustments.SHUFFLE_COLUMNS, []),
+    #         (Adjustments.BATCH_INSERTS, [0.5], (5, 10)),
+    #         (Adjustments.DELETE_COLUMN, [0.3]),
+    #         (Adjustments.USE_COLUMN_SYNONYMS, [0.5]),
+    #         (Adjustments.DELETE_TABLE, [0.5]),
+    #         (Adjustments.USE_TABLE_SYNONYMS, [0.6]),
+    #     ],
     #     "strategies": [
     #         "justine_3_3_retry_with_feedback_two_shot",
     #     ],
     # },
-    "thesis_base_evaluation": {
-        "adjustments": [
-            (Adjustments.SHUFFLE_COLUMNS, []),
-            (Adjustments.BATCH_INSERTS, [0.5], (5, 10)),
-            (Adjustments.DELETE_COLUMN, [0.3]),
-            (Adjustments.USE_COLUMN_SYNONYMS, [0.5]),
-            (Adjustments.DELETE_TABLE, [0.5]),
-            (Adjustments.USE_TABLE_SYNONYMS, [0.6]),
-        ],
-        "strategies": [
-            "justine_3_3_retry_with_feedback_two_shot",
-        ],
-    },
 }
 
 FINE_TUNING = {

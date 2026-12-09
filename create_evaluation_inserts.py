@@ -37,6 +37,7 @@ def create_experiment(
     inserts: list[dict[str, Any]],
     predefined_database_schema: bool,
     foreign_keys: list[dict[str, Any]],
+    joins_from_dataset: list[list[str]] | None = None,
 ) -> None:
     adjustment_combinations = {"": inserts}
 
@@ -48,7 +49,7 @@ def create_experiment(
             table_synonyms[database_name],
             column_synonyms[database_name],
             foreign_keys,
-            None,
+            joins_from_dataset,
         )
 
     for name, inserts in adjustment_combinations.items():
@@ -102,6 +103,14 @@ if __name__ == "__main__":
         else:
             foreign_keys = []
 
+        if os.path.exists(os.path.join(subfolder, "used_joins.json")):
+            with open(
+                os.path.join(subfolder, "used_joins.json"), encoding="utf-8"
+            ) as joins_file:
+                joins_from_dataset = json.load(joins_file)
+        else:
+            joins_from_dataset = None
+
         # Remove all NULL-values from inserts
         for insert in inserts:
             # SQLite produces a separate statement for each row
@@ -139,4 +148,5 @@ if __name__ == "__main__":
                 inserts,
                 experiment.get("predefined_database_schema", False),
                 foreign_keys,
+                joins_from_dataset,
             )

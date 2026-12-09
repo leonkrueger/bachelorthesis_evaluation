@@ -1,11 +1,6 @@
 [
     [
         "orders",
-        "marketstats",
-        "marketdata"
-    ],
-    [
-        "orders",
         "orderexecutions"
     ],
     [

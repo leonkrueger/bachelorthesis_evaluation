@@ -20,17 +20,5 @@
         "sensordata",
         "container",
         "vaccinedetails"
-    ],
-    [
-        "container_depletion_rank_view",
-        "container"
-    ],
-    [
-        "sensordata",
-        "container_tss_monitoring"
-    ],
-    [
-        "route_completion_percentage",
-        "transportinfo"
     ]
 ]

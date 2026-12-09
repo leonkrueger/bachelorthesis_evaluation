@@ -1,1 +1,112 @@
-[]
+[
+    {
+        "table_name": "container",
+        "column_names": [
+            "shipown"
+        ],
+        "reference_table_name": "shipments",
+        "reference_column_names": [
+            "shipmentregistry"
+        ]
+    },
+    {
+        "table_name": "datalogger",
+        "column_names": [
+            "containlog"
+        ],
+        "reference_table_name": "container",
+        "reference_column_names": [
+            "containregistry"
+        ]
+    },
+    {
+        "table_name": "datalogger",
+        "column_names": [
+            "shiplog"
+        ],
+        "reference_table_name": "shipments",
+        "reference_column_names": [
+            "shipmentregistry"
+        ]
+    },
+    {
+        "table_name": "regulatoryandmaintenance",
+        "column_names": [
+            "shipgov"
+        ],
+        "reference_table_name": "shipments",
+        "reference_column_names": [
+            "shipmentregistry"
+        ]
+    },
+    {
+        "table_name": "regulatoryandmaintenance",
+        "column_names": [
+            "vehgov"
+        ],
+        "reference_table_name": "transportinfo",
+        "reference_column_names": [
+            "vehiclereg"
+        ]
+    },
+    {
+        "table_name": "sensordata",
+        "column_names": [
+            "containlink"
+        ],
+        "reference_table_name": "container",
+        "reference_column_names": [
+            "containregistry"
+        ]
+    },
+    {
+        "table_name": "sensordata",
+        "column_names": [
+            "vehsenseref"
+        ],
+        "reference_table_name": "transportinfo",
+        "reference_column_names": [
+            "vehiclereg"
+        ]
+    },
+    {
+        "table_name": "transportinfo",
+        "column_names": [
+            "shiptransit"
+        ],
+        "reference_table_name": "shipments",
+        "reference_column_names": [
+            "shipmentregistry"
+        ]
+    },
+    {
+        "table_name": "transportinfo",
+        "column_names": [
+            "containtransit"
+        ],
+        "reference_table_name": "container",
+        "reference_column_names": [
+            "containregistry"
+        ]
+    },
+    {
+        "table_name": "vaccinedetails",
+        "column_names": [
+            "shipinject"
+        ],
+        "reference_table_name": "shipments",
+        "reference_column_names": [
+            "shipmentregistry"
+        ]
+    },
+    {
+        "table_name": "vaccinedetails",
+        "column_names": [
+            "containvac"
+        ],
+        "reference_table_name": "container",
+        "reference_column_names": [
+            "containregistry"
+        ]
+    }
+]

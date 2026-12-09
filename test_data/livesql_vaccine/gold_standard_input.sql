@@ -1,3 +1,24 @@
+CREATE TABLE `shipments`
+(`shipmentregistry` VARCHAR(1023),
+`timemark` DATETIME,
+`routealign` VARCHAR(1023),
+`customsflag` VARCHAR(1023),
+`imppermitref` VARCHAR(1023),
+`exppermitref` VARCHAR(1023),
+`regprofile` VARCHAR(1023),
+`insureflag` VARCHAR(1023),
+`insureref` VARCHAR(1023),
+`qualcheck` VARCHAR(1023),
+`integritymark` VARCHAR(1023),
+`contamlevel` VARCHAR(1023),
+`sterilemark` VARCHAR(1023),
+`packagestate` VARCHAR(1023),
+`sealflag` VARCHAR(1023),
+`sealref` VARCHAR(1023),
+`tampersign` VARCHAR(1023),
+`handlingguide` VARCHAR(1023),
+`storagepose` VARCHAR(1023),
+`generalnote` VARCHAR(1023));
 CREATE TABLE `container`
 (`containregistry` VARCHAR(1023),
 `containmodel` VARCHAR(1023),
@@ -34,6 +55,41 @@ CREATE TABLE `datalogger`
 `syncfreqhr` BIGINT,
 `containlog` VARCHAR(1023),
 `shiplog` VARCHAR(1023));
+CREATE TABLE `transportinfo`
+(`vehiclereg` VARCHAR(1023),
+`vehiclekind` VARCHAR(1023),
+`vehtempc` DOUBLE,
+`speedkm` DOUBLE,
+`distdonekm` DOUBLE,
+`distleftkm` DOUBLE,
+`eta` DATETIME,
+`departsite` VARCHAR(1023),
+`currentsite` VARCHAR(1023),
+`destsite` VARCHAR(1023),
+`gpsflag` VARCHAR(1023),
+`latvalue` DOUBLE,
+`lonvalue` DOUBLE,
+`altmeter` DOUBLE,
+`locupdatemin` BIGINT,
+`locupdatemark` DATETIME,
+`transmode` VARCHAR(1023),
+`carrlabel` VARCHAR(1023),
+`carrcert` VARCHAR(1023),
+`shiptransit` VARCHAR(1023),
+`containtransit` VARCHAR(1023));
+CREATE TABLE `vaccinedetails`
+(`vacregistry` BIGINT,
+`vacvariant` VARCHAR(1023),
+`mfgsource` VARCHAR(1023),
+`batchlabel` VARCHAR(1023),
+`prodday` DATE,
+`expireday` DATE,
+`lotmeasure` BIGINT,
+`vialtally` BIGINT,
+`dosepervial` BIGINT,
+`dosetotal` BIGINT,
+`shipinject` VARCHAR(1023),
+`containvac` VARCHAR(1023));
 CREATE TABLE `regulatoryandmaintenance`
 (`regmaintregistry` BIGINT,
 `maintflag` VARCHAR(1023),
@@ -83,234 +139,178 @@ CREATE TABLE `sensordata`
 `alertkind` VARCHAR(1023),
 `containlink` VARCHAR(1023),
 `vehsenseref` VARCHAR(1023));
-CREATE TABLE `shipments`
-(`shipmentregistry` VARCHAR(1023),
-`timemark` DATETIME,
-`routealign` VARCHAR(1023),
-`customsflag` VARCHAR(1023),
-`imppermitref` VARCHAR(1023),
-`exppermitref` VARCHAR(1023),
-`regprofile` VARCHAR(1023),
-`insureflag` VARCHAR(1023),
-`insureref` VARCHAR(1023),
-`qualcheck` VARCHAR(1023),
-`integritymark` VARCHAR(1023),
-`contamlevel` VARCHAR(1023),
-`sterilemark` VARCHAR(1023),
-`packagestate` VARCHAR(1023),
-`sealflag` VARCHAR(1023),
-`sealref` VARCHAR(1023),
-`tampersign` VARCHAR(1023),
-`handlingguide` VARCHAR(1023),
-`storagepose` VARCHAR(1023),
-`generalnote` VARCHAR(1023));
-CREATE TABLE `transportinfo`
-(`vehiclereg` VARCHAR(1023),
-`vehiclekind` VARCHAR(1023),
-`vehtempc` DOUBLE,
-`speedkm` DOUBLE,
-`distdonekm` DOUBLE,
-`distleftkm` DOUBLE,
-`eta` DATETIME,
-`departsite` VARCHAR(1023),
-`currentsite` VARCHAR(1023),
-`destsite` VARCHAR(1023),
-`gpsflag` VARCHAR(1023),
-`latvalue` DOUBLE,
-`lonvalue` DOUBLE,
-`altmeter` DOUBLE,
-`locupdatemin` BIGINT,
-`locupdatemark` DATETIME,
-`transmode` VARCHAR(1023),
-`carrlabel` VARCHAR(1023),
-`carrcert` VARCHAR(1023),
-`shiptransit` VARCHAR(1023),
-`containtransit` VARCHAR(1023));
-CREATE TABLE `vaccinedetails`
-(`vacregistry` BIGINT,
-`vacvariant` VARCHAR(1023),
-`mfgsource` VARCHAR(1023),
-`batchlabel` VARCHAR(1023),
-`prodday` DATE,
-`expireday` DATE,
-`lotmeasure` BIGINT,
-`vialtally` BIGINT,
-`dosepervial` BIGINT,
-`dosetotal` BIGINT,
-`shipinject` VARCHAR(1023),
-`containvac` VARCHAR(1023));
-INSERT INTO container VALUES ('C43627', 'Ultra-Low Freezer', 244, 55.7, 'Return', 'Phase Change Material', 14.5, 36.20, 1, '2025-02-18', '2025-02-24', 93, 'Battery', 'Not Available', 'VS658607');
-INSERT INTO container VALUES ('C54126', 'Ultra-Low Freezer', 106, 125.2, 'In Transit', 'Dry Ice', 44.8, 40.30, 0, '2025-02-13', '2025-02-21', 96, 'Battery', 'Available', 'VS531166');
-INSERT INTO container VALUES ('C17696', 'Cryo Container', 104, 151.3, 'Delivered', 'Liquid Nitrogen', 36.3, 22.50, 2, '2025-02-09', '2025-02-21', 40, 'External', 'In Use', 'VS728567');
-INSERT INTO container VALUES ('C60207', 'Ultra-Low Freezer', 122, 43, 'Return', 'Liquid Nitrogen', 44.6, 44.90, 4, '2025-02-12', '2025-02-21', 40, 'External', 'In Use', 'VS387292');
-INSERT INTO container VALUES ('C22268', 'Cryo Container', 412, 193.9, 'In Transit', 'Liquid Nitrogen', 50, 69.50, 2, '2025-02-16', '2025-02-24', 98, 'Battery', 'Available', 'VS935254');
-INSERT INTO container VALUES ('C12271', 'Thermal Shipper', 485, 112.8, 'Active', 'Dry Ice', 48.1, 91.00, 0, '2025-02-16', '2025-02-23', 97, 'External', 'In Use', 'VS866412');
-INSERT INTO container VALUES ('C33258', 'Cryo Container', 210, 170.5, 'In Transit', 'Phase Change Material', 49.2, 68.80, 4, '2025-02-19', '2025-02-24', 7, 'Battery', 'Available', 'VS286420');
-INSERT INTO container VALUES ('C25228', 'Ultra-Low Freezer', 253, 123.6, 'Delivered', 'Phase Change Material', 28.7, 45.00, 0, '2025-02-13', '2025-02-24', 85, 'Battery', 'In Use', 'VS548410');
-INSERT INTO container VALUES ('C78503', 'Ultra-Low Freezer', 399, 146.7, 'Return', 'Phase Change Material', 20.6, 97.50, 4, '2025-02-12', '2025-02-20', 41, 'Battery', 'Available', 'VS273096');
-INSERT INTO container VALUES ('C59542', 'Cryo Container', 434, 104.4, 'In Transit', 'Liquid Nitrogen', 6.5, 32.20, 2, '2025-02-12', '2025-02-20', 60, 'Hybrid', 'Available', 'VS143586');
-INSERT INTO container VALUES ('C79132', 'Thermal Shipper', 176, 45.9, 'In Transit', 'Liquid Nitrogen', 39.3, 20.10, 4, '2025-02-15', '2025-02-23', 72, 'Hybrid', 'Not Available', 'VS266384');
-INSERT INTO container VALUES ('C94390', 'Cryo Container', 318, 30.7, 'In Transit', 'Dry Ice', 31.3, 46.10, 1, '2025-02-09', '2025-02-21', 16, 'Battery', 'In Use', 'VS558749');
-INSERT INTO container VALUES ('C73439', 'Thermal Shipper', 297, 149.4, 'Active', 'Phase Change Material', 19.9, 77.30, 3, '2025-02-15', '2025-02-21', 31, 'External', 'Not Available', 'VS891781');
-INSERT INTO container VALUES ('C81121', 'Cryo Container', 258, 70.3, 'Return', 'Dry Ice', 8.2, 61.60, 4, '2025-02-18', '2025-02-23', 29, 'Hybrid', 'Not Available', 'VS615999');
-INSERT INTO container VALUES ('C77731', 'Cryo Container', 194, 121.2, 'Return', 'Dry Ice', 14.8, 86.40, 3, '2025-02-11', '2025-02-22', 91, 'Hybrid', 'Available', 'VS709844');
-INSERT INTO container VALUES ('C83206', 'Cryo Container', 153, 141.3, 'In Transit', 'Phase Change Material', 5.8, 34.30, 1, '2025-02-18', '2025-02-21', 10, 'Battery', 'In Use', 'VS646149');
-INSERT INTO container VALUES ('C21602', 'Cryo Container', 228, 86.6, 'Return', 'Liquid Nitrogen', 31, 95.10, 0, '2025-02-19', '2025-02-22', 22, 'External', 'In Use', 'VS758926');
-INSERT INTO container VALUES ('C96014', 'Cryo Container', 340, 100.2, 'Active', 'Phase Change Material', 44.2, 74.70, 2, '2025-02-09', '2025-02-22', 86, 'Hybrid', 'In Use', 'VS328367');
-INSERT INTO container VALUES ('C67762', 'Cryo Container', 131, 67.2, 'Active', 'Dry Ice', 25.5, 96.00, 3, '2025-02-16', '2025-02-21', 69, 'Battery', 'In Use', 'VS731801');
-INSERT INTO container VALUES ('C77065', 'Ultra-Low Freezer', 371, 161.1, 'Delivered', 'Phase Change Material', 13.8, 29.70, 5, '2025-02-14', '2025-02-24', 40, 'External', 'Not Available', 'VS519544');
-INSERT INTO container VALUES ('C54475', 'Cryo Container', 52, 59.6, 'In Transit', 'Phase Change Material', 8.7, 48.30, 5, '2025-02-09', '2025-02-20', 66, 'Hybrid', 'In Use', 'VS708160');
-INSERT INTO container VALUES ('C60136', 'Ultra-Low Freezer', 232, 68.2, 'Active', 'Dry Ice', 10.7, 51.70, 2, '2025-02-14', '2025-02-23', 84, 'Hybrid', 'In Use', 'VS660105');
-INSERT INTO container VALUES ('C57790', 'Ultra-Low Freezer', 279, 73.8, 'Active', 'Liquid Nitrogen', 45.3, 24.80, 5, '2025-02-11', '2025-02-23', 63, 'Hybrid', 'Available', 'VS432088');
-INSERT INTO container VALUES ('C84212', 'Cryo Container', 380, 197.3, 'In Transit', 'Dry Ice', 27.9, 87.10, 4, '2025-02-15', '2025-02-23', 98, 'External', 'In Use', 'VS784282');
-INSERT INTO container VALUES ('C38012', 'Thermal Shipper', 204, 69.2, 'In Transit', 'Phase Change Material', 26.4, 24.10, 1, '2025-02-09', '2025-02-23', 26, 'External', 'Not Available', 'VS417476');
-INSERT INTO datalogger VALUES ('DL1976', 'Malfunction', 30, 'Real-time', '2025-02-19 08:07:08', 82.9, '2026-02-16', '3.9.3', 'Current', 'Fair', 89, 818, 629, 'Poor', 'Satellite', 'Success', 4, 'C64212', 'VS311427');
-INSERT INTO datalogger VALUES ('DL8946', 'Active', 15, 'Delayed', '2025-02-19 07:39:08', 90.8, '2025-11-19', '1.2.0', 'Pending', 'Good', 8, 520, 30, 'Poor', 'Satellite', 'Pending', 1, 'C67576', 'VS540180');
-INSERT INTO datalogger VALUES ('DL1459', 'Battery Low', 10, 'Delayed', '2025-02-19 08:23:08', 90.7, '2025-04-06', '5.8.2', 'Current', 'Fair', 37, 894, 738, 'Poor', 'Satellite', 'Pending', 12, 'C31796', 'VS409921');
-INSERT INTO datalogger VALUES ('DL7174', 'Active', 1, 'Failed', '2025-02-19 08:08:08', 93.2, '2025-11-05', '4.7.4', 'Current', 'Good', 73, 36, 375, 'Good', 'Bluetooth', 'Failed', 12, 'C12271', 'VS866412');
-INSERT INTO datalogger VALUES ('DL4528', 'Battery Low', 10, 'Delayed', '2025-02-19 08:13:08', 82.9, '2025-09-26', '4.2.0', 'Failed', 'Good', 19, 288, 498, 'Good', 'GSM', 'Pending', 12, 'C67056', 'VS328594');
-INSERT INTO datalogger VALUES ('DL8008', 'Malfunction', 30, 'Real-time', '2025-02-19 08:19:08', 85.1, '2026-01-27', '1.7.7', 'Pending', 'Fair', 36, 733, 989, 'Excellent', 'GSM', 'Pending', 12, 'C94094', 'VS168782');
-INSERT INTO datalogger VALUES ('DL8228', 'Active', 15, 'Delayed', '2025-02-19 08:22:08', 86.7, '2025-04-18', '5.8.3', 'Pending', 'Poor', 0, 968, 967, 'Poor', 'Satellite', 'Pending', 8, 'C53877', 'VS514111');
-INSERT INTO datalogger VALUES ('DL4382', 'Battery Low', 10, 'Failed', '2025-02-19 07:59:08', 85, '2025-04-21', '4.8.3', 'Failed', 'Good', 96, 117, 126, 'Excellent', 'GSM', 'Pending', 1, 'C41298', 'VS820187');
-INSERT INTO datalogger VALUES ('DL8171', 'Malfunction', 10, 'Real-time', '2025-02-19 08:08:08', 98.9, '2025-07-13', '5.4.9', 'Failed', 'Fair', 1, 117, 985, 'Good', 'Bluetooth', 'Success', 12, 'C22916', 'VS692043');
-INSERT INTO datalogger VALUES ('DL7357', 'Malfunction', 1, 'Failed', '2025-02-19 08:22:08', 91.2, '2025-02-21', '4.9.8', 'Failed', 'Good', 47, 855, 946, 'None', 'Satellite', 'Failed', 24, 'C54576', 'VS540088');
-INSERT INTO datalogger VALUES ('DL9034', 'Malfunction', 5, 'Real-time', '2025-02-19 08:19:08', 81.6, '2025-04-17', '2.9.8', 'Current', 'Good', 86, 656, 725, 'Excellent', 'Satellite', 'Failed', 4, 'C24557', 'VS990225');
-INSERT INTO datalogger VALUES ('DL9982', 'Active', 30, 'Failed', '2025-02-19 07:42:08', 80.1, '2025-11-29', '3.3.8', 'Current', 'Good', 60, 345, 30, 'Good', 'Bluetooth', 'Pending', 8, 'C74265', 'VS560792');
-INSERT INTO datalogger VALUES ('DL4863', 'Battery Low', 30, 'Failed', '2025-02-19 07:57:08', 80.5, '2025-12-22', '3.4.3', 'Current', 'Poor', 74, 552, 956, 'Good', 'GSM', 'Success', 8, 'C93590', 'VS418430');
-INSERT INTO datalogger VALUES ('DL5824', 'Malfunction', 15, 'Real-time', '2025-02-19 07:39:08', 84.7, '2025-10-25', '3.4.1', 'Failed', 'Good', 39, 530, 497, 'Poor', 'Satellite', 'Failed', 12, 'C19477', 'VS709799');
-INSERT INTO datalogger VALUES ('DL1312', 'Active', 5, 'Delayed', '2025-02-19 08:18:08', 81.7, '2025-06-26', '2.6.2', 'Current', 'Poor', 70, 842, 604, 'Poor', 'Bluetooth', 'Failed', 12, 'C20987', 'VS226654');
-INSERT INTO datalogger VALUES ('DL2704', 'Active', 15, 'Delayed', '2025-02-19 07:39:08', 98.7, '2025-03-11', '4.7.7', 'Pending', 'Good', 0, 17, 925, 'Poor', 'GSM', 'Success', 8, 'C47047', 'VS317920');
-INSERT INTO datalogger VALUES ('DL8383', 'Battery Low', 1, 'Real-time', '2025-02-19 08:24:08', 92.4, '2025-03-13', '4.6.2', 'Pending', 'Fair', 79, 598, 843, 'None', 'Satellite', 'Success', 4, 'C78135', 'VS969073');
-INSERT INTO datalogger VALUES ('DL1591', 'Malfunction', 5, 'Delayed', '2025-02-19 07:35:08', 97.4, '2025-08-01', '2.6.1', 'Failed', 'Fair', 87, 212, 182, 'Excellent', 'Satellite', 'Failed', 8, 'C47844', 'VS229072');
-INSERT INTO datalogger VALUES ('DL1052', 'Active', 30, 'Delayed', '2025-02-19 07:42:08', 84.4, '2025-05-12', '4.7.1', 'Failed', 'Good', 4, 217, 102, 'Poor', 'Satellite', 'Success', 1, 'C77024', 'VS271117');
-INSERT INTO datalogger VALUES ('DL3562', 'Active', 10, 'Failed', '2025-02-19 07:57:08', 97.7, '2025-11-09', '5.7.4', 'Current', 'Poor', 37, 568, 911, 'Poor', 'Satellite', 'Pending', 8, 'C26225', 'VS314433');
-INSERT INTO datalogger VALUES ('DL7072', 'Battery Low', 1, 'Failed', '2025-02-19 08:22:08', 94.5, '2026-02-02', '2.2.0', 'Current', 'Fair', 22, 942, 24, 'Poor', 'Bluetooth', 'Success', 4, 'C44998', 'VS696212');
-INSERT INTO datalogger VALUES ('DL5453', 'Battery Low', 1, 'Real-time', '2025-02-19 07:39:08', 81.2, '2025-04-05', '3.0.0', 'Pending', 'Good', 51, 299, 616, 'Poor', 'RF', 'Success', 8, 'C78691', 'VS172451');
-INSERT INTO datalogger VALUES ('DL4772', 'Active', 10, 'Real-time', '2025-02-19 08:24:08', 81.7, '2025-04-21', '4.8.0', 'Pending', 'Fair', 32, 259, 6, 'Good', 'GSM', 'Failed', 8, 'C91778', 'VS946125');
-INSERT INTO datalogger VALUES ('DL6206', 'Battery Low', 15, 'Delayed', '2025-02-19 07:59:08', 87.4, '2025-11-13', '1.3.3', 'Failed', 'Fair', 41, 883, 660, 'Excellent', 'GSM', 'Pending', 1, 'C37674', 'VS414060');
-INSERT INTO datalogger VALUES ('DL4852', 'Active', 5, 'Failed', '2025-02-19 08:16:08', 84.9, '2025-08-23', '3.4.4', 'Current', 'Fair', 15, 467, 585, 'Excellent', 'Satellite', 'Pending', 12, 'C68142', 'VS233766');
-INSERT INTO regulatoryandmaintenance VALUES (9, 'Due', '2024-11-28', '2025-05-17', 'Valid', '2024-09-10', '2025-03-09', 'Missing', 83.3, 'High Risk', 5, 'Pending', 'Jennifer Webster', '2115453536', '+1-503-931-0504', '2025-01-31', '2025-02-26', 'Conditional', 'None Required', 'Implemented', 'In Process', 'Electronic', 'VS194886', 'V7932');
-INSERT INTO regulatoryandmaintenance VALUES (281, 'Overdue', '2024-12-26', '2025-02-26', 'Expired', '2024-11-14', '2025-05-16', 'Missing', 65.1, 'High Risk', 4, 'Pending', 'Jessica Wilson', '758.798.4601', '728.930.7311x56588', '2025-01-23', '2025-02-27', 'Conditional', 'Completed', 'Under Review', 'Failed', 'Electronic', 'VS201432', 'V6550');
-INSERT INTO regulatoryandmaintenance VALUES (557, 'Due', '2025-02-07', '2025-03-15', 'Expired', '2024-12-01', '2025-04-20', 'Partial', 94.5, 'High Risk', 4, 'Pending', 'Elizabeth Sherman', '461-325-3196x567', '671.442.8290x13222', '2025-02-07', '2025-03-15', 'Pass', 'None Required', 'Planned', 'In Process', 'Electronic', 'VS351901', 'V9753');
-INSERT INTO regulatoryandmaintenance VALUES (698, 'Up to Date', '2025-01-30', '2025-03-11', 'Valid', '2024-09-28', '2025-06-29', 'Partial', 68, 'Low Risk', 2, 'Escalated', 'Juan Elliott II', '(361)228-5179x8645', '678-986-8701x88660', '2025-01-27', '2025-03-05', 'Fail', 'None Required', 'Under Review', 'Validated', 'Electronic', 'VS749041', 'V3337');
-INSERT INTO regulatoryandmaintenance VALUES (430, 'Overdue', '2025-02-13', '2025-05-08', 'Valid', '2024-11-17', '2025-03-24', 'Missing', 70.9, 'Low Risk', 0, 'Resolved', 'Christopher Morrison', '(293)797-0380', '417.601.5233x91627', '2025-02-12', '2025-03-17', 'Fail', 'Completed', 'Under Review', 'Failed', 'Hybrid', 'VS785852', 'V2978');
-INSERT INTO regulatoryandmaintenance VALUES (699, 'Due', '2024-12-21', '2025-03-05', 'Expired', '2024-09-13', '2025-05-26', 'Missing', 31.4, 'Low Risk', 4, 'Resolved', 'George Dominguez', '001-476-483-1005', '+1-278-912-1872x6636', '2025-01-28', '2025-03-08', 'Fail', 'Pending', 'Under Review', 'Failed', 'Hybrid', 'VS667321', 'V7228');
-INSERT INTO regulatoryandmaintenance VALUES (855, 'Overdue', '2025-02-15', '2025-05-15', 'Due', '2024-10-17', '2025-04-26', 'Missing', 8.4, 'Low Risk', 5, 'Resolved', 'Robert Johns', '227-395-0110x412', '718.860.3251x59846', '2025-02-08', '2025-02-28', 'Conditional', 'Completed', 'Planned', 'In Process', 'Electronic', 'VS494681', 'V9771');
-INSERT INTO regulatoryandmaintenance VALUES (873, 'Up to Date', '2024-12-13', '2025-03-12', 'Due', '2025-01-02', '2025-06-30', 'Partial', 17.9, 'High Risk', 1, 'Resolved', 'Ms. Lindsey Smith DVM', '749-731-3793x238', '001-325-405-6199x81931', '2025-02-14', '2025-03-09', 'Conditional', 'Completed', 'Under Review', 'Validated', 'Manual', 'VS667075', 'V7533');
-INSERT INTO regulatoryandmaintenance VALUES (68, 'Up to Date', '2025-02-16', '2025-05-07', 'Valid', '2024-12-17', '2025-05-09', 'Partial', 7.2, 'Medium Risk', 1, 'Resolved', 'Meredith Strickland', '+1-584-463-4414', '(630)499-5416', '2025-02-04', '2025-02-28', 'Conditional', 'Pending', 'Under Review', 'In Process', 'Manual', 'VS409384', 'V6413');
-INSERT INTO regulatoryandmaintenance VALUES (73, 'Up to Date', '2025-01-27', '2025-03-13', 'Expired', '2025-01-07', '2025-05-06', 'Complete', 22.3, 'High Risk', 5, 'Resolved', 'Jake Hansen', '804.625.6482x638', '001-210-845-5816x99581', '2025-02-02', '2025-02-28', 'Pass', 'Completed', 'Planned', 'Failed', 'Electronic', 'VS295482', 'V4217');
-INSERT INTO regulatoryandmaintenance VALUES (336, 'Up to Date', '2024-12-30', '2025-04-13', 'Expired', '2024-11-10', '2025-07-19', 'Missing', 85.9, 'Low Risk', 1, 'Escalated', 'Crystal Payne', '495.500.5400x2256', '469-703-3352x924', '2025-02-13', '2025-02-21', 'Fail', 'None Required', 'Planned', 'In Process', 'Hybrid', 'VS615999', 'V3460');
-INSERT INTO regulatoryandmaintenance VALUES (742, 'Overdue', '2024-12-31', '2025-05-10', 'Due', '2025-02-09', '2025-07-28', 'Partial', 55.3, 'Low Risk', 5, 'Escalated', 'Lisa Evans', '4509169920', '909.258.1801x7032', '2025-02-03', '2025-02-27', 'Fail', 'Completed', 'Under Review', 'In Process', 'Manual', 'VS696024', 'V5377');
-INSERT INTO regulatoryandmaintenance VALUES (84, 'Up to Date', '2024-12-05', '2025-02-26', 'Due', '2025-02-02', '2025-06-04', 'Partial', 63.6, 'Low Risk', 1, 'Pending', 'Anthony Wagner', '(758)839-4833x69793', '357-576-5883', '2025-02-03', '2025-03-07', 'Pass', 'None Required', 'Under Review', 'Failed', 'Manual', 'VS568867', 'V9714');
-INSERT INTO regulatoryandmaintenance VALUES (759, 'Up to Date', '2024-11-25', '2025-04-12', 'Expired', '2024-11-30', '2025-02-22', 'Missing', 15.6, 'Medium Risk', 2, 'Pending', 'Kimberly Fernandez', '4162077577', '489.917.8587x19913', '2025-02-11', '2025-03-08', 'Pass', 'Completed', 'Implemented', 'In Process', 'Electronic', 'VS136255', 'V4616');
-INSERT INTO regulatoryandmaintenance VALUES (222, 'Overdue', '2025-01-17', '2025-04-26', 'Due', '2024-11-11', '2025-08-01', 'Partial', 96.1, 'High Risk', 5, 'Resolved', 'Connie Garcia', '(509)986-6323x5112', '330.433.8318x2735', '2025-01-27', '2025-02-26', 'Fail', 'Pending', 'Planned', 'Validated', 'Hybrid', 'VS329297', 'V4086');
-INSERT INTO regulatoryandmaintenance VALUES (356, 'Up to Date', '2024-11-27', '2025-04-27', 'Due', '2024-12-26', '2025-03-25', 'Complete', 11.2, 'Low Risk', 1, 'Resolved', 'Sophia Villanueva', '837-521-1713x72389', '001-812-812-3579x42515', '2025-02-09', '2025-03-07', 'Conditional', 'None Required', 'Implemented', 'Validated', 'Electronic', 'VS328367', 'V4479');
-INSERT INTO regulatoryandmaintenance VALUES (909, 'Due', '2024-11-27', '2025-04-03', 'Valid', '2024-10-08', '2025-05-23', 'Missing', 60.5, 'High Risk', 1, 'Escalated', 'Robert Benson', '001-723-939-9186x465', '(914)413-3199x265', '2025-02-04', '2025-03-01', 'Fail', 'Completed', 'Under Review', 'Validated', 'Manual', 'VS844916', 'V6593');
-INSERT INTO regulatoryandmaintenance VALUES (233, 'Up to Date', '2025-01-13', '2025-04-15', 'Due', '2024-10-09', '2025-05-08', 'Complete', 69.6, 'Low Risk', 1, 'Pending', 'Donna Black', '001-568-622-3287x634', '403-206-2996x256', '2025-01-28', '2025-03-16', 'Fail', 'Pending', 'Under Review', 'Failed', 'Hybrid', 'VS578177', 'V3910');
-INSERT INTO regulatoryandmaintenance VALUES (364, 'Up to Date', '2024-12-13', '2025-05-10', 'Expired', '2024-10-31', '2025-05-13', 'Partial', 1.4, 'Medium Risk', 3, 'Escalated', 'Kenneth Cook', '(585)763-6693x672', '+1-373-546-7578x8240', '2025-02-16', '2025-03-03', 'Pass', 'Completed', 'Implemented', 'Failed', 'Hybrid', 'VS808152', 'V6815');
-INSERT INTO regulatoryandmaintenance VALUES (913, 'Due', '2025-01-15', '2025-02-21', 'Due', '2025-01-04', '2025-07-12', 'Missing', 98.4, 'High Risk', 5, 'Resolved', 'Robert Carr', '001-261-952-5241x6604', '(288)727-7028', '2025-01-30', '2025-03-01', 'Conditional', 'Completed', 'Planned', 'In Process', 'Electronic', 'VS766114', 'V6340');
-INSERT INTO regulatoryandmaintenance VALUES (632, 'Overdue', '2025-01-11', '2025-03-19', 'Valid', '2024-08-28', '2025-07-31', 'Missing', 93.6, 'Low Risk', 0, 'Resolved', 'Tiffany Tyler', '207.307.2093x8312', '579.788.0325x769', '2025-01-26', '2025-03-13', 'Pass', 'Pending', 'Under Review', 'Validated', 'Manual', 'VS786448', 'V3139');
-INSERT INTO regulatoryandmaintenance VALUES (636, 'Up to Date', '2025-01-26', '2025-05-15', 'Valid', '2024-11-22', '2025-07-10', 'Missing', 30, 'Low Risk', 0, 'Escalated', 'Mr. Benjamin Robinson', '562.271.0486', '+1-378-836-4657x46558', '2025-02-07', '2025-03-18', 'Conditional', 'Pending', 'Under Review', 'Failed', 'Hybrid', 'VS606588', 'V7425');
-INSERT INTO regulatoryandmaintenance VALUES (789, 'Due', '2025-02-19', '2025-02-20', 'Expired', '2024-11-04', '2025-03-24', 'Complete', 0.1, 'Low Risk', 0, 'Resolved', 'Holly Oconnor', '2672224039', '417.363.4262', '2025-01-24', '2025-03-03', 'Conditional', 'Completed', 'Implemented', 'Failed', 'Manual', 'VS213626', 'V5629');
-INSERT INTO regulatoryandmaintenance VALUES (650, 'Up to Date', '2025-01-10', '2025-04-14', 'Valid', '2024-10-16', '2025-05-08', 'Missing', 23.1, 'High Risk', 5, 'Escalated', 'Lee Maldonado', '834-425-7387', '775-811-8117x977', '2025-02-09', '2025-03-15', 'Fail', 'None Required', 'Under Review', 'Failed', 'Manual', 'VS196722', 'V9421');
-INSERT INTO regulatoryandmaintenance VALUES (255, 'Up to Date', '2024-12-29', '2025-02-26', 'Due', '2025-02-07', '2025-08-11', 'Complete', 44.9, 'High Risk', 1, 'Escalated', 'Steven Johnson', '540.899.5756x6738', '356.420.3456', '2025-02-04', '2025-02-28', 'Fail', 'Pending', 'Implemented', 'In Process', 'Manual', 'VS947261', 'V6514');
-INSERT INTO sensordata VALUES (396, -69.1, 2.6, -81.1, 3, -41.30, -87.90, 0.952, 26.9, 104.8, 'Triggered', 'Triggered', 'Triggered', 3.00, 976, 0.43, 15, 1, 7, '2025-02-18 19:32:08', 'Battery', 'C38565', 'V7908');
-INSERT INTO sensordata VALUES (400, -66, 3.9, -72.5, 8, -53.00, -85.90, 0.986, 14.8, 95.4, 'Triggered', 'Triggered', 'Normal', 2.58, 83, 0.37, 6, 3, 8, '2025-02-18 11:32:08', 'GPS', 'C88424', 'V4250');
-INSERT INTO sensordata VALUES (536, -89.2, 4.9, -69.1, 8, -44.60, -87.10, 0.822, 26.0, 100.4, 'Normal', 'Triggered', 'Malfunction', 0.40, 660, 0.66, 4, 1, 3, '2025-02-18 20:32:08', 'Temperature', 'C91263', 'V6424');
-INSERT INTO sensordata VALUES (434, -79.6, 4.4, -61, 7, -46.40, -87.00, 0.841, 28.2, 105.1, 'Normal', 'Malfunction', 'Malfunction', 4.93, 289, 0.9, 16, 2, 4, '2025-02-19 01:32:08', 'Battery', 'C31088', 'V5657');
-INSERT INTO sensordata VALUES (849, -72.2, 2.7, -73.8, 10, -45.80, -93.00, 0.886, 17.1, 105.2, 'Triggered', 'Triggered', 'Normal', 2.46, 281, 0.53, 17, 2, 3, '2025-02-19 02:32:08', 'Battery', 'C17825', 'V6462');
-INSERT INTO sensordata VALUES (862, -75.6, 2.2, -86.9, 3, -43.90, -87.20, 0.92, 16.9, 97.2, 'Malfunction', 'Triggered', 'Triggered', 2.11, 111, 1.12, 3, 1, 3, '2025-02-19 08:32:08', 'Security', 'C91492', 'V2317');
-INSERT INTO sensordata VALUES (721, -88.4, 2.1, -75.6, 8, -56.30, -91.40, 0.811, 23.6, 101.2, 'Triggered', 'Malfunction', 'Normal', 7.26, 669, 0.58, 3, 5, 8, '2025-02-18 14:32:08', 'Security', 'C19015', 'V5540');
-INSERT INTO sensordata VALUES (317, -74.3, 3.5, -71.4, 5, -59.70, -90.00, 0.907, 25.6, 100.2, 'Normal', 'Triggered', 'Normal', 7.55, 11, 0.33, 8, 4, 5, '2025-02-18 16:32:08', 'N/A', 'C56201', 'V1320');
-INSERT INTO sensordata VALUES (60, -72.8, 4.7, -78.6, 7, -45.20, -87.40, 0.99, 17.2, 99.8, 'Triggered', 'Malfunction', 'Normal', 3.00, 994, 0.94, 5, 0, 0, '2025-02-18 22:32:08', 'Security', 'C66474', 'V4009');
-INSERT INTO sensordata VALUES (733, -64.5, 2.2, -73.4, 5, -48.00, -87.50, 0.85, 13.6, 90.3, 'Normal', 'Normal', 'Malfunction', 5.13, 549, 0.72, 4, 5, 5, '2025-02-18 21:32:08', 'GPS', 'C81719', 'V9412');
-INSERT INTO sensordata VALUES (875, -89.6, 3.8, -68.7, 10, -53.90, -93.00, 0.914, 11.9, 109.7, 'Normal', 'Normal', 'Malfunction', 1.00, 984, 0.81, 14, 2, 5, '2025-02-18 09:32:08', 'N/A', 'C58096', 'V6811');
-INSERT INTO sensordata VALUES (597, -88, 3.8, -84.9, 1, -45.70, -85.10, 0.856, 12.1, 105.2, 'Triggered', 'Triggered', 'Malfunction', 4.00, 851, 0.63, 0, 0, 5, '2025-02-18 21:32:08', 'N/A', 'C21440', 'V1624');
-INSERT INTO sensordata VALUES (881, -72.3, 2.9, -68.7, 6, -50.70, -86.00, 0.887, 23.7, 97.4, 'Normal', 'Malfunction', 'Malfunction', 0.79, 913, 1.04, 2, 4, 3, '2025-02-18 19:32:08', 'Security', 'C46902', 'V7116');
-INSERT INTO sensordata VALUES (880, -81.3, 4.2, -81.5, 1, -44.10, -89.30, 0.845, 25.9, 95.5, 'Malfunction', 'Triggered', 'Triggered', 6.87, 918, 0, 3, 1, 1, '2025-02-19 08:32:08', 'Security', 'C90449', 'V3625');
-INSERT INTO sensordata VALUES (599, -66.3, 4.8, -76.3, 9, -48.40, -86.30, 0.845, 26.2, 104.7, 'Malfunction', 'Triggered', 'Malfunction', 2.03, 800, 1.6, 2, 4, 4, '2025-02-19 07:32:08', 'Security', 'C82848', 'V1964');
-INSERT INTO sensordata VALUES (748, -68.7, 4.2, -82.9, 3, -51.50, -88.40, 0.863, 26.9, 92.4, 'Triggered', 'Normal', 'Normal', 0.88, 246, 0.39, 3, 4, 1, '2025-02-18 17:32:08', 'Security', 'C62839', 'V1203');
-INSERT INTO sensordata VALUES (216, -61.7, 3.5, -73.2, 4, -41.80, -93.40, 0.916, 23.6, 104, 'Triggered', 'Triggered', 'Normal', 2.28, 209, 0.61, 13, 3, 7, '2025-02-18 22:32:08', 'GPS', 'C40282', 'V8485');
-INSERT INTO sensordata VALUES (894, -64.8, 4.0, -87.6, 10, -45.70, -94.60, 0.826, 20.3, 92.4, 'Normal', 'Triggered', 'Normal', 4.45, 963, 1.68, 5, 5, 4, '2025-02-19 07:32:08', 'GPS', 'C23453', 'V8555');
-INSERT INTO sensordata VALUES (349, -81.1, 3.2, -74.4, 9, -51.30, -86.80, 0.942, 24.1, 107.3, 'Malfunction', 'Triggered', 'Triggered', 6.76, 549, 0.63, 5, 2, 9, '2025-02-19 07:32:08', 'N/A', 'C14038', 'V3851');
-INSERT INTO sensordata VALUES (763, -84.3, 2.6, -83.9, 2, -51.70, -92.60, 0.912, 27.0, 105.9, 'Triggered', 'Triggered', 'Normal', 4.51, 313, 1.25, 6, 0, 9, '2025-02-18 09:32:08', 'GPS', 'C58632', 'V1352');
-INSERT INTO sensordata VALUES (779, -82.3, 3.1, -67, 1, -57.80, -89.00, 0.934, 21.4, 100.7, 'Triggered', 'Triggered', 'Malfunction', 5.94, 158, 1.6, 18, 2, 7, '2025-02-18 23:32:08', 'N/A', 'C40037', 'V6280');
-INSERT INTO sensordata VALUES (378, -72.3, 2.8, -61.8, 4, -49.20, -86.60, 0.901, 29.9, 105.9, 'Triggered', 'Triggered', 'Triggered', 9.12, 290, 0.68, 1, 2, 9, '2025-02-18 17:32:08', 'N/A', 'C44089', 'V5102');
-INSERT INTO sensordata VALUES (381, -84.8, 4.6, -85.5, 5, -52.80, -93.00, 0.918, 11.6, 92.3, 'Malfunction', 'Triggered', 'Normal', 1.37, 335, 0.49, 17, 1, 10, '2025-02-19 03:32:08', 'N/A', 'C94752', 'V6260');
-INSERT INTO sensordata VALUES (517, -73.3, 2.2, -83.5, 9, -45.60, -87.70, 0.971, 25.7, 107.5, 'Triggered', 'Malfunction', 'Malfunction', 9.05, 136, 0.24, 7, 5, 9, '2025-02-18 18:32:08', 'Temperature', 'C96443', 'V8037');
-INSERT INTO sensordata VALUES (390, -65.5, 4.1, -76, 1, -47.90, -91.70, 0.822, 13.2, 99.9, 'Triggered', 'Triggered', 'Normal', 5.73, 695, 0.95, 12, 5, 1, '2025-02-19 03:32:08', 'Temperature', 'C62813', 'V6964');
-INSERT INTO shipments VALUES ('VS426009', '2024-03-28 18:25:40.421031', 'Compliant', 'Cleared', 'IP43076', 'EP28887', 'Non-Compliant', 'Active', 'INS72027', 'Passed', 'Under Investigation', 'Low', 'Unknown', 'Excellent', 'Broken', 'SEAL60581', 'None Detected', 'Special Care', 'Upright', '');
-INSERT INTO shipments VALUES ('VS255467', '2024-07-17 11:50:00.095446', 'Under Review', 'In Process', 'IP48778', 'EP89571', 'Non-Compliant', 'Active', 'INS90844', 'Passed', 'Intact', 'Low', 'Compromised', 'Fair', 'Broken', 'SEAL28196', 'Suspected', 'Standard', 'Horizontal', '');
-INSERT INTO shipments VALUES ('VS410186', '2024-05-20 06:37:32.195984', 'Under Review', 'Pending', 'IP42455', 'EP45815', 'Non-Compliant', 'Expired', 'INS24762', 'Pending', 'Under Investigation', 'Low', 'Unknown', 'Fair', 'Missing', 'SEAL68755', 'Suspected', 'Standard', 'Horizontal', '');
-INSERT INTO shipments VALUES ('VS407480', '2024-06-10 09:46:53.105577', 'Compliant', 'Pending', 'IP67710', 'EP20972', 'Compliant', 'Expired', 'INS52498', 'Passed', 'Compromised', 'Low', 'Maintained', 'Excellent', 'Missing', 'SEAL38933', 'Suspected', 'Urgent', 'Horizontal', '');
-INSERT INTO shipments VALUES ('VS325520', '2024-02-27 08:45:21.445351', 'Deviation', 'Cleared', 'IP66183', 'EP12891', 'Under Review', 'Active', 'INS42728', 'Failed', 'Under Investigation', 'High', 'Maintained', 'Excellent', 'Missing', 'SEAL14365', 'Suspected', 'Standard', 'Upright', '');
-INSERT INTO shipments VALUES ('VS351642', '2024-10-30 09:43:19.390343', 'Deviation', 'Pending', 'IP69578', 'EP99919', 'Under Review', 'Expired', 'INS45343', 'Pending', 'Compromised', 'High', 'Unknown', 'Good', 'Intact', 'SEAL56161', 'Suspected', 'Standard', 'Upright', 'Along Democrat American land woman accept.');
-INSERT INTO shipments VALUES ('VS967434', '2024-05-29 21:07:14.161445', 'Under Review', 'Pending', 'IP74280', 'EP57533', 'Under Review', 'Expired', 'INS19946', 'Passed', 'Under Investigation', 'Medium', 'Maintained', 'Poor', 'Intact', 'SEAL53473', 'None Detected', 'Urgent', 'Horizontal', 'Investment type sell according also painting imagine ahead.');
-INSERT INTO shipments VALUES ('VS399724', '2024-09-14 04:52:05.330746', 'Compliant', 'In Process', 'IP93970', 'EP15370', 'Compliant', 'Active', 'INS80903', 'Pending', 'Compromised', 'Low', 'Compromised', 'Excellent', 'Intact', 'SEAL36779', 'Suspected', 'Urgent', 'Upright', '');
-INSERT INTO shipments VALUES ('VS218316', '2024-04-21 21:21:50.396768', 'Deviation', 'Cleared', 'IP56756', 'EP76924', 'Under Review', 'Active', 'INS34166', 'Passed', 'Under Investigation', 'Low', 'Unknown', 'Good', 'Intact', 'SEAL48182', 'None Detected', 'Urgent', 'Horizontal', 'Exist education protect company article decade practice garden.');
-INSERT INTO shipments VALUES ('VS400245', '2025-01-23 22:20:12.123347', 'Compliant', 'In Process', 'IP25041', 'EP40154', 'Non-Compliant', 'Pending', 'INS90554', 'Passed', 'Compromised', 'Medium', 'Unknown', 'Good', 'Intact', 'SEAL37416', 'Confirmed', 'Urgent', 'Upright', '');
-INSERT INTO shipments VALUES ('VS669065', '2024-04-02 12:51:17.171684', 'Compliant', 'In Process', 'IP46061', 'EP91121', 'Under Review', 'Active', 'INS20795', 'Passed', 'Intact', 'Low', 'Maintained', 'Excellent', 'Intact', 'SEAL88388', 'None Detected', 'Standard', 'Horizontal', 'Week might describe various above address.');
-INSERT INTO shipments VALUES ('VS529852', '2024-09-28 02:18:23.227384', 'Deviation', 'In Process', 'IP87583', 'EP75143', 'Compliant', 'Expired', 'INS25436', 'Failed', 'Intact', 'Low', 'Maintained', 'Excellent', 'Broken', 'SEAL37227', 'Suspected', 'Special Care', 'Horizontal', 'Military address like air line box.');
-INSERT INTO shipments VALUES ('VS145015', '2024-11-01 08:42:39.172446', 'Deviation', 'Cleared', 'IP59008', 'EP34718', 'Under Review', 'Expired', 'INS29663', 'Passed', 'Compromised', 'Low', 'Compromised', 'Good', 'Missing', 'SEAL62458', 'Suspected', 'Standard', 'Horizontal', '');
-INSERT INTO shipments VALUES ('VS485492', '2024-11-26 15:23:00.173447', 'Compliant', 'Cleared', 'IP30313', 'EP42776', 'Compliant', 'Pending', 'INS31641', 'Passed', 'Under Investigation', 'Medium', 'Compromised', 'Fair', 'Broken', 'SEAL83484', 'Confirmed', 'Urgent', 'Not Specified', 'Necessary surface gun.');
-INSERT INTO shipments VALUES ('VS612725', '2024-02-25 17:02:33.174418', 'Compliant', 'In Process', 'IP49583', 'EP48133', 'Compliant', 'Active', 'INS73296', 'Passed', 'Compromised', 'Low', 'Compromised', 'Poor', 'Broken', 'SEAL28285', 'Confirmed', 'Special Care', 'Horizontal', '');
-INSERT INTO shipments VALUES ('VS795327', '2024-11-23 23:40:07.349512', 'Under Review', 'In Process', 'IP93823', 'EP22441', 'Compliant', 'Pending', 'INS19268', 'Failed', 'Under Investigation', 'High', 'Maintained', 'Good', 'Missing', 'SEAL27250', 'Confirmed', 'Urgent', 'Horizontal', '');
-INSERT INTO shipments VALUES ('VS867867', '2024-03-04 06:42:34.290354', 'Compliant', 'In Process', 'IP76635', 'EP54194', 'Compliant', 'Expired', 'INS17700', 'Pending', 'Intact', 'High', 'Compromised', 'Good', 'Broken', 'SEAL98297', 'Suspected', 'Standard', 'Upright', '');
-INSERT INTO shipments VALUES ('VS532562', '2024-07-31 01:21:17.408893', 'Deviation', 'Pending', 'IP21828', 'EP64636', 'Under Review', 'Active', 'INS48037', 'Failed', 'Compromised', 'Medium', 'Maintained', 'Poor', 'Broken', 'SEAL40578', 'Suspected', 'Standard', 'Upright', 'Save sit one may western vote want radio.');
-INSERT INTO shipments VALUES ('VS189904', '2024-12-15 09:16:21.234275', 'Deviation', 'Cleared', 'IP57346', 'EP68982', 'Under Review', 'Expired', 'INS64324', 'Failed', 'Under Investigation', 'High', 'Maintained', 'Fair', 'Missing', 'SEAL68199', 'None Detected', 'Urgent', 'Horizontal', '');
-INSERT INTO shipments VALUES ('VS419378', '2024-06-19 04:16:44.181569', 'Deviation', 'Cleared', 'IP25775', 'EP14599', 'Compliant', 'Active', 'INS33868', 'Pending', 'Intact', 'Low', 'Unknown', 'Poor', 'Broken', 'SEAL58494', 'None Detected', 'Urgent', 'Horizontal', 'Computer accept difficult finally push force.');
-INSERT INTO shipments VALUES ('VS648943', '2024-10-24 00:34:32.356077', 'Compliant', 'In Process', 'IP85477', 'EP43115', 'Under Review', 'Active', 'INS21825', 'Passed', 'Under Investigation', 'Low', 'Maintained', 'Excellent', 'Broken', 'SEAL76544', 'Confirmed', 'Special Care', 'Horizontal', '');
-INSERT INTO shipments VALUES ('VS566335', '2024-11-03 13:47:24.36104', 'Deviation', 'Pending', 'IP93556', 'EP27462', 'Under Review', 'Active', 'INS20182', 'Passed', 'Compromised', 'Low', 'Compromised', 'Excellent', 'Missing', 'SEAL77327', 'Suspected', 'Urgent', 'Upright', '');
-INSERT INTO shipments VALUES ('VS371165', '2024-08-13 20:00:04.243865', 'Under Review', 'In Process', 'IP53885', 'EP77534', 'Under Review', 'Pending', 'INS13677', 'Passed', 'Under Investigation', 'Medium', 'Maintained', 'Fair', 'Intact', 'SEAL34353', 'Confirmed', 'Standard', 'Horizontal', 'Wait question me Republican Republican majority.');
-INSERT INTO shipments VALUES ('VS357223', '2024-06-18 08:34:42.299633', 'Under Review', 'In Process', 'IP34793', 'EP67135', 'Non-Compliant', 'Active', 'INS19570', 'Passed', 'Intact', 'Low', 'Maintained', 'Poor', 'Missing', 'SEAL51652', 'Confirmed', 'Urgent', 'Upright', '');
-INSERT INTO shipments VALUES ('VS885146', '2024-09-06 10:26:55.189931', 'Under Review', 'Cleared', 'IP54705', 'EP90469', 'Compliant', 'Pending', 'INS69467', 'Passed', 'Intact', 'High', 'Maintained', 'Poor', 'Broken', 'SEAL78043', 'Confirmed', 'Urgent', 'Not Specified', 'Whether building detail condition buy threat.');
-INSERT INTO transportinfo VALUES ('V9399', 'Cargo Aircraft', -79.2, 42, 150.00, 4238.00, '2025-02-19 10:32:08', 'Port Robertville', 'Brianside', 'Jeffreychester', 'Active', 9.654196, 159.074756, 2440.4, 5, '2025-02-19 08:17:08', 'Rail', 'Mayo, Morgan and Castaneda', 'GDP', 'VS315562', 'C71217');
-INSERT INTO transportinfo VALUES ('V1623', 'Reefer Container', -75.6, 25, 8144.00, 4398.00, '2025-02-21 09:32:08', 'Lake Janice', 'Karashire', 'Port Alexisview', 'Limited', -85.342051, 130.447381, 3812.5, 30, '2025-02-19 08:17:08', 'Sea', 'Oneal PLC', 'ISO 9001', 'VS274311', 'C60389');
-INSERT INTO transportinfo VALUES ('V6997', 'Refrigerated Truck', -64.6, 7, 5702.00, 2586.00, '2025-02-21 19:32:08', 'Lake Colleenbury', 'Bradmouth', 'North Robert', 'Limited', -16.298339, 148.715953, 442.8, 30, '2025-02-19 08:24:08', 'Rail', 'Noble Ltd', 'CEIV Pharma', 'VS415545', 'C73675');
-INSERT INTO transportinfo VALUES ('V5170', 'Cargo Aircraft', -84.5, 87, 6926.00, 1254.00, '2025-02-19 20:32:08', 'North Amber', 'Josephport', 'Hannahton', 'Lost', -48.625598, 6.174154, 9908.6, 5, '2025-02-19 08:09:08', 'Sea', 'Anderson-Carter', 'GDP', 'VS769208', 'C46281');
-INSERT INTO transportinfo VALUES ('V4321', 'Refrigerated Truck', -69.1, 66, 5924.00, 4353.00, '2025-02-22 03:32:08', 'West Kenneth', 'Williamsbury', 'Jackfurt', 'Active', 68.533949, 118.349586, 4924.6, 15, '2025-02-19 08:21:08', 'Road', 'White Group', 'GDP', 'VS672805', 'C30691');
-INSERT INTO transportinfo VALUES ('V6475', 'Reefer Container', -76.1, 7, 4078.00, 2454.00, '2025-02-22 00:32:08', 'Smithmouth', 'Elizabethmouth', 'Ericburgh', 'Limited', -78.593621, 58.266119, 1041.5, 10, '2025-02-19 08:04:08', 'Rail', 'Nelson-Hayes', 'ISO 9001', 'VS199484', 'C13246');
-INSERT INTO transportinfo VALUES ('V3694', 'Reefer Container', -62.4, 113, 693.00, 3285.00, '2025-02-21 20:32:08', 'Joannaland', 'East Patriciaberg', 'Colleenstad', 'Active', -35.921745, -87.734551, 899.2, 30, '2025-02-19 08:21:08', 'Sea', 'Randolph and Sons', 'CEIV Pharma', 'VS507739', 'C66183');
-INSERT INTO transportinfo VALUES ('V3397', 'Refrigerated Truck', -81.2, 213, 1372.00, 4911.00, '2025-02-21 04:32:08', 'Lake Joshua', 'South Stevenhaven', 'Paulview', 'Active', 68.566429, -172.434929, 6508.5, 5, '2025-02-19 08:12:08', 'Air', 'Sanders-Lopez', 'ISO 9001', 'VS280120', 'C13653');
-INSERT INTO transportinfo VALUES ('V6249', 'Refrigerated Truck', -75.3, 16, 8964.00, 3026.00, '2025-02-21 09:32:08', 'Erikaton', 'South Andrea', 'North Lisa', 'Active', -29.398629, -101.468462, 6918.8, 15, '2025-02-19 08:22:08', 'Sea', 'Mitchell-Alvarez', 'CEIV Pharma', 'VS273096', 'C78503');
-INSERT INTO transportinfo VALUES ('V4629', 'Refrigerated Truck', -64.9, 100, 2100.00, 4980.00, '2025-02-21 01:32:08', 'Smithshire', 'Josechester', 'East Benjamin', 'Limited', -83.463893, -146.330879, 8602.4, 10, '2025-02-19 08:11:08', 'Sea', 'Anderson, Fields and Tucker', 'GDP', 'VS141866', 'C20425');
-INSERT INTO transportinfo VALUES ('V9771', 'Cargo Aircraft', -80.6, 54, 4269.00, 1643.00, '2025-02-20 02:32:08', 'North Nancyberg', 'New Nicole', 'Port Jeffreybury', 'Active', -55.213747, -107.511536, 8527.4, 30, '2025-02-19 08:09:08', 'Road', 'Christian PLC', 'GDP', 'VS494681', 'C66720');
-INSERT INTO transportinfo VALUES ('V9028', 'Reefer Container', -81.9, 2, 7053.00, 2825.00, '2025-02-19 19:32:08', 'North David', 'Michellebury', 'Lake George', 'Lost', -76.714451, -81.865964, 4099.7, 30, '2025-02-19 08:16:08', 'Sea', 'Jones-Dougherty', 'ISO 9001', 'VS459612', 'C87438');
-INSERT INTO transportinfo VALUES ('V2374', 'Refrigerated Truck', -77.1, 47, 9451.00, 1892.00, '2025-02-22 04:32:08', 'Brownmouth', 'Youngstad', 'South Joshua', 'Lost', 55.055241, 33.772414, 7442.4, 10, '2025-02-19 08:25:08', 'Sea', 'Zimmerman-Andrews', 'CEIV Pharma', 'VS219567', 'C63546');
-INSERT INTO transportinfo VALUES ('V4557', 'Refrigerated Truck', -74.6, 5, 1411.00, 4755.00, '2025-02-21 06:32:08', 'Shaneside', 'Randyview', 'Martinezmouth', 'Lost', -70.056247, -43.329168, 4730.7, 5, '2025-02-19 08:31:08', 'Road', 'Mcgee, Horne and Lewis', 'CEIV Pharma', 'VS271172', 'C34824');
-INSERT INTO transportinfo VALUES ('V3625', 'Reefer Container', -68.7, 21, 3660.00, 4209.00, '2025-02-22 02:32:08', 'East Shawnton', 'Michaelmouth', 'Chrisbury', 'Lost', -73.860688, -140.088533, 4104.7, 5, '2025-02-19 08:10:08', 'Rail', 'Orozco, Foster and Carter', 'ISO 9001', 'VS713942', 'C90449');
-INSERT INTO transportinfo VALUES ('V9798', 'Reefer Container', -61.9, 22, 9556.00, 632.00, '2025-02-22 04:32:08', 'Hensleyshire', 'New Scottville', 'Gibsonstad', 'Limited', -40.701728, 27.916937, 5572.8, 15, '2025-02-19 08:28:08', 'Sea', 'Duran, Thomas and Dalton', 'ISO 9001', 'VS667942', 'C79730');
-INSERT INTO transportinfo VALUES ('V4395', 'Reefer Container', -88.4, 9, 234.00, 2807.00, '2025-02-20 11:32:08', 'Port Lauren', 'Port Tina', 'Pinedafurt', 'Active', -30.392997, -143.539851, 1738.9, 5, '2025-02-19 08:10:08', 'Sea', 'Kramer-Macdonald', 'CEIV Pharma', 'VS527954', 'C30772');
-INSERT INTO transportinfo VALUES ('V7329', 'Cargo Aircraft', -69.1, 847, 160.00, 3963.00, '2025-02-20 00:32:08', 'Port Sarahton', 'Garciaberg', 'North Joseberg', 'Active', 49.290269, 145.62549, 2737.6, 5, '2025-02-19 08:22:08', 'Air', 'Murphy Inc', 'CEIV Pharma', 'VS709697', 'C24072');
-INSERT INTO transportinfo VALUES ('V4115', 'Refrigerated Truck', -68.2, 113, 4073.00, 2626.00, '2025-02-21 18:32:08', 'South Angelatown', 'North Rebecca', 'East Kayla', 'Limited', 10.088187, 158.333693, 7913.8, 10, '2025-02-19 08:15:08', 'Sea', 'Young, White and Martinez', 'CEIV Pharma', 'VS857390', 'C32478');
-INSERT INTO transportinfo VALUES ('V4218', 'Cargo Aircraft', -75, 97, 21.00, 1313.00, '2025-02-21 02:32:08', 'East Michaelberg', 'New Matthewville', 'West Anthonymouth', 'Active', -43.098397, 164.47984, 1485.3, 15, '2025-02-19 08:17:08', 'Rail', 'Martinez, Jones and Beltran', 'CEIV Pharma', 'VS520813', 'C22080');
-INSERT INTO transportinfo VALUES ('V2301', 'Cargo Aircraft', -87.8, 2, 1845.00, 2218.00, '2025-02-20 23:32:08', 'Kaylaburgh', 'West Carrie', 'North Mariamouth', 'Limited', 89.045219, -142.380073, 6048.9, 15, '2025-02-19 08:07:08', 'Rail', 'Davis-Thompson', 'CEIV Pharma', 'VS194929', 'C27292');
-INSERT INTO transportinfo VALUES ('V8450', 'Cargo Aircraft', -86.8, 116, 8476.00, 4020.00, '2025-02-20 13:32:08', 'Jamieton', 'Martinezfort', 'Lawrencemouth', 'Lost', -11.351791, 133.671634, 5105.5, 15, '2025-02-19 08:06:08', 'Road', 'Rodriguez-Thompson', 'GDP', 'VS637841', 'C76322');
-INSERT INTO transportinfo VALUES ('V2439', 'Reefer Container', -75.8, 34, 4224.00, 2091.00, '2025-02-20 22:32:08', 'South Tinaville', 'North James', 'Lisashire', 'Lost', -63.133215, 49.779975, 1863.2, 15, '2025-02-19 08:30:08', 'Sea', 'Greene, Riggs and Jones', 'ISO 9001', 'VS150281', 'C76650');
-INSERT INTO transportinfo VALUES ('V4790', 'Reefer Container', -87.2, 22, 3484.00, 3306.00, '2025-02-20 06:32:08', 'Josephville', 'Darrellfort', 'Rothberg', 'Lost', -34.769385, -6.03149, 1136, 15, '2025-02-19 08:02:08', 'Sea', 'Mcdowell LLC', 'CEIV Pharma', 'VS797261', 'C27123');
-INSERT INTO transportinfo VALUES ('V2079', 'Refrigerated Truck', -85.7, 722, 5543.00, 3252.00, '2025-02-20 20:32:08', 'West Lucas', 'Lake Kellyhaven', 'New Alexisfort', 'Lost', -87.992143, -137.844324, 4296.3, 10, '2025-02-19 08:22:08', 'Air', 'Cruz-Vasquez', 'ISO 9001', 'VS335970', 'C95421');
-INSERT INTO vaccinedetails VALUES (4, 'Viral Vector', 'Moderna', 'B41679', '2024-11-14', '2025-08-31', 23319, 7207, 10, 72070, 'VS947527', 'C68974');
-INSERT INTO vaccinedetails VALUES (8, 'mRNA', 'BioNTech', 'B14635', '2024-11-15', '2026-06-15', 83066, 7665, 5, 38325, 'VS337175', 'C10510');
-INSERT INTO vaccinedetails VALUES (270, 'mRNA', 'Novavax', 'B54196', '2024-12-03', '2026-05-05', 18656, 2064, 1, 2064, 'VS420480', 'C15997');
-INSERT INTO vaccinedetails VALUES (535, 'mRNA', 'AstraZeneca', 'B40151', '2025-01-05', '2026-07-29', 53513, 4458, 5, 22290, 'VS288777', 'C47528');
-INSERT INTO vaccinedetails VALUES (147, 'Viral Vector', 'Novavax', 'B63340', '2024-12-29', '2026-10-31', 32223, 2880, 5, 14400, 'VS833956', 'C19890');
-INSERT INTO vaccinedetails VALUES (280, 'Viral Vector', 'BioNTech', 'B28093', '2024-12-02', '2026-02-02', 21679, 2322, 1, 2322, 'VS958347', 'C74107');
+INSERT INTO shipments VALUES ('VS113526', '2024-12-07 05:24:11.095446', 'Compliant', 'Cleared', 'IP92460', 'EP46429', 'Non-Compliant', 'Active', 'INS97642', 'Failed', 'Intact', 'High', 'Unknown', 'Excellent', 'Broken', 'SEAL34744', 'None Detected', 'Urgent', 'Horizontal', 'Rise industry maintain year structure north.');
+INSERT INTO shipments VALUES ('VS504822', '2024-11-14 08:46:17.372461', 'Under Review', 'In Process', 'IP56404', 'EP25016', 'Non-Compliant', 'Expired', 'INS97381', 'Passed', 'Under Investigation', 'Medium', 'Compromised', 'Good', 'Broken', 'SEAL71472', 'None Detected', 'Standard', 'Not Specified', 'Recent real leg wife.');
+INSERT INTO shipments VALUES ('VS906145', '2024-04-21 00:18:14.372461', 'Compliant', 'Pending', 'IP76375', 'EP21022', 'Compliant', 'Expired', 'INS57111', 'Passed', 'Intact', 'High', 'Maintained', 'Good', 'Missing', 'SEAL81365', 'Confirmed', 'Special Care', 'Not Specified', 'Company break professional reach plant former mission.');
+INSERT INTO shipments VALUES ('VS271193', '2024-12-02 05:31:44.151416', 'Under Review', 'In Process', 'IP18290', 'EP12572', 'Non-Compliant', 'Expired', 'INS85172', 'Pending', 'Intact', 'High', 'Compromised', 'Fair', 'Intact', 'SEAL44254', 'Suspected', 'Urgent', 'Not Specified', 'Might carry protect age quite.');
+INSERT INTO shipments VALUES ('VS326481', '2024-05-18 14:53:08.378516', 'Compliant', 'Cleared', 'IP37772', 'EP47702', 'Compliant', 'Expired', 'INS58692', 'Failed', 'Intact', 'Low', 'Maintained', 'Excellent', 'Intact', 'SEAL53962', 'None Detected', 'Urgent', 'Upright', '');
+INSERT INTO shipments VALUES ('VS458136', '2024-03-08 02:33:38.105577', 'Deviation', 'Pending', 'IP39750', 'EP96662', 'Compliant', 'Expired', 'INS37609', 'Failed', 'Under Investigation', 'Low', 'Maintained', 'Poor', 'Broken', 'SEAL39861', 'None Detected', 'Urgent', 'Not Specified', 'Ahead statement light game condition.');
+INSERT INTO shipments VALUES ('VS817098', '2024-05-15 07:53:25.439248', 'Deviation', 'Pending', 'IP96732', 'EP53509', 'Compliant', 'Active', 'INS57951', 'Pending', 'Intact', 'Medium', 'Unknown', 'Excellent', 'Broken', 'SEAL20051', 'Confirmed', 'Special Care', 'Horizontal', '');
+INSERT INTO shipments VALUES ('VS586066', '2024-04-16 23:14:02.263036', 'Deviation', 'In Process', 'IP75487', 'EP21252', 'Under Review', 'Expired', 'INS33362', 'Failed', 'Under Investigation', 'Low', 'Unknown', 'Fair', 'Missing', 'SEAL19551', 'None Detected', 'Standard', 'Upright', 'Even ball bit still check.');
+INSERT INTO shipments VALUES ('VS331186', '2025-02-07 13:15:39.323536', 'Deviation', 'In Process', 'IP38117', 'EP29812', 'Non-Compliant', 'Pending', 'INS40200', 'Passed', 'Under Investigation', 'Medium', 'Maintained', 'Excellent', 'Broken', 'SEAL51224', 'Suspected', 'Special Care', 'Not Specified', 'Share animal maintain success.');
+INSERT INTO shipments VALUES ('VS458593', '2024-11-13 09:21:22.445351', 'Under Review', 'Cleared', 'IP49267', 'EP60343', 'Under Review', 'Pending', 'INS97394', 'Pending', 'Under Investigation', 'Low', 'Unknown', 'Poor', 'Missing', 'SEAL24467', 'Suspected', 'Urgent', 'Not Specified', '');
+INSERT INTO shipments VALUES ('VS111220', '2024-07-09 20:37:07.445351', 'Deviation', 'In Process', 'IP95810', 'EP85925', 'Under Review', 'Active', 'INS71513', 'Pending', 'Intact', 'High', 'Maintained', 'Excellent', 'Missing', 'SEAL50012', 'None Detected', 'Standard', 'Not Specified', '');
+INSERT INTO shipments VALUES ('VS706874', '2024-12-06 10:33:09.111638', 'Deviation', 'In Process', 'IP13883', 'EP76425', 'Compliant', 'Expired', 'INS69866', 'Pending', 'Intact', 'Low', 'Unknown', 'Fair', 'Intact', 'SEAL77257', 'Confirmed', 'Standard', 'Upright', 'Least manager important police toward.');
+INSERT INTO shipments VALUES ('VS807341', '2024-10-23 15:14:02.161445', 'Under Review', 'In Process', 'IP81073', 'EP76236', 'Non-Compliant', 'Active', 'INS36727', 'Failed', 'Intact', 'Low', 'Compromised', 'Fair', 'Broken', 'SEAL34922', 'Suspected', 'Urgent', 'Upright', 'Brother dark child trial serious.');
+INSERT INTO shipments VALUES ('VS126297', '2024-08-21 20:37:30.451378', 'Deviation', 'Cleared', 'IP77084', 'EP92242', 'Under Review', 'Active', 'INS54918', 'Passed', 'Compromised', 'High', 'Compromised', 'Excellent', 'Intact', 'SEAL19853', 'None Detected', 'Special Care', 'Upright', '');
+INSERT INTO shipments VALUES ('VS891332', '2024-07-17 09:30:18.272856', 'Under Review', 'Cleared', 'IP42875', 'EP88667', 'Non-Compliant', 'Active', 'INS28897', 'Passed', 'Intact', 'Low', 'Compromised', 'Poor', 'Broken', 'SEAL51406', 'Suspected', 'Special Care', 'Horizontal', 'Family simple political red.');
+INSERT INTO shipments VALUES ('VS713548', '2025-02-02 09:51:56.390705', 'Deviation', 'In Process', 'IP28459', 'EP48167', 'Non-Compliant', 'Pending', 'INS88794', 'Failed', 'Intact', 'Medium', 'Compromised', 'Good', 'Broken', 'SEAL31522', 'None Detected', 'Urgent', 'Horizontal', 'Opportunity summer another fly of TV.');
+INSERT INTO shipments VALUES ('VS478361', '2024-11-15 19:33:05.165524', 'Compliant', 'In Process', 'IP49481', 'EP97550', 'Under Review', 'Expired', 'INS59321', 'Failed', 'Intact', 'Low', 'Compromised', 'Good', 'Intact', 'SEAL14932', 'Confirmed', 'Standard', 'Not Specified', '');
+INSERT INTO shipments VALUES ('VS307079', '2024-10-01 08:37:16.331661', 'Deviation', 'Cleared', 'IP88510', 'EP97555', 'Non-Compliant', 'Active', 'INS12061', 'Passed', 'Intact', 'High', 'Maintained', 'Poor', 'Intact', 'SEAL62925', 'Confirmed', 'Special Care', 'Horizontal', 'Not person door question stand part consider.');
+INSERT INTO shipments VALUES ('VS692998', '2024-08-30 23:42:49.335717', 'Deviation', 'Cleared', 'IP16039', 'EP88709', 'Under Review', 'Expired', 'INS78153', 'Pending', 'Intact', 'Medium', 'Compromised', 'Good', 'Intact', 'SEAL52067', 'Confirmed', 'Urgent', 'Horizontal', 'Big station already Mrs cup around people.');
+INSERT INTO shipments VALUES ('VS802392', '2024-12-30 11:00:41.457487', 'Compliant', 'Pending', 'IP49592', 'EP70596', 'Non-Compliant', 'Pending', 'INS49990', 'Passed', 'Under Investigation', 'High', 'Maintained', 'Good', 'Intact', 'SEAL72986', 'None Detected', 'Standard', 'Horizontal', '');
+INSERT INTO shipments VALUES ('VS328536', '2024-12-11 16:28:34.127377', 'Compliant', 'Pending', 'IP97502', 'EP34793', 'Under Review', 'Expired', 'INS36470', 'Failed', 'Under Investigation', 'Medium', 'Maintained', 'Poor', 'Intact', 'SEAL65988', 'Suspected', 'Urgent', 'Not Specified', '');
+INSERT INTO shipments VALUES ('VS256156', '2024-06-16 04:38:48.469647', 'Compliant', 'Pending', 'IP51675', 'EP45261', 'Compliant', 'Expired', 'INS44014', 'Pending', 'Intact', 'Medium', 'Unknown', 'Fair', 'Missing', 'SEAL81116', 'Confirmed', 'Standard', 'Not Specified', 'Film large table could.');
+INSERT INTO shipments VALUES ('VS262005', '2024-07-17 20:27:00.469647', 'Under Review', 'Cleared', 'IP89463', 'EP55652', 'Under Review', 'Pending', 'INS98560', 'Passed', 'Intact', 'Low', 'Maintained', 'Fair', 'Broken', 'SEAL15473', 'Confirmed', 'Standard', 'Not Specified', 'Its career response street floor attorney.');
+INSERT INTO shipments VALUES ('VS272702', '2024-07-24 01:35:44.421031', 'Compliant', 'Cleared', 'IP10612', 'EP82166', 'Non-Compliant', 'Pending', 'INS62885', 'Passed', 'Intact', 'High', 'Compromised', 'Poor', 'Broken', 'SEAL85445', 'Suspected', 'Special Care', 'Upright', 'While more size human involve.');
+INSERT INTO shipments VALUES ('VS602740', '2024-11-02 17:40:22.421031', 'Under Review', 'Cleared', 'IP80938', 'EP93340', 'Compliant', 'Expired', 'INS74532', 'Failed', 'Compromised', 'High', 'Maintained', 'Excellent', 'Broken', 'SEAL17954', 'Confirmed', 'Standard', 'Horizontal', '');
+INSERT INTO container VALUES ('C62575', 'Cryo Container', 155, 153.7, 'In Transit', 'Dry Ice', 37.8, 80.30, 0, '2025-02-09', '2025-02-20', 72, 'Battery', 'Available', 'VS113526');
+INSERT INTO container VALUES ('C72441', 'Cryo Container', 145, 77.1, 'Return', 'Dry Ice', 28.6, 53.50, 2, '2025-02-11', '2025-02-20', 21, 'Hybrid', 'In Use', 'VS504822');
+INSERT INTO container VALUES ('C63415', 'Cryo Container', 316, 160.6, 'Return', 'Liquid Nitrogen', 42.8, 87.80, 1, '2025-02-12', '2025-02-23', 83, 'External', 'In Use', 'VS906145');
+INSERT INTO container VALUES ('C22121', 'Ultra-Low Freezer', 116, 157.7, 'Return', 'Dry Ice', 37, 27.40, 4, '2025-02-12', '2025-02-23', 31, 'External', 'Not Available', 'VS271193');
+INSERT INTO container VALUES ('C17412', 'Cryo Container', 241, 148.2, 'In Transit', 'Dry Ice', 24.2, 56.70, 1, '2025-02-11', '2025-02-21', 46, 'Hybrid', 'In Use', 'VS326481');
+INSERT INTO container VALUES ('C21719', 'Ultra-Low Freezer', 485, 108.8, 'In Transit', 'Liquid Nitrogen', 22.1, 88.40, 3, '2025-02-17', '2025-02-23', 56, 'Hybrid', 'Not Available', 'VS458136');
+INSERT INTO container VALUES ('C76653', 'Cryo Container', 118, 23, 'Return', 'Dry Ice', 14.2, 52.50, 5, '2025-02-11', '2025-02-21', 51, 'External', 'In Use', 'VS817098');
+INSERT INTO container VALUES ('C47347', 'Thermal Shipper', 58, 194.6, 'Delivered', 'Phase Change Material', 47.4, 30.90, 5, '2025-02-18', '2025-02-24', 22, 'External', 'Not Available', 'VS586066');
+INSERT INTO container VALUES ('C70184', 'Cryo Container', 192, 109.3, 'Return', 'Liquid Nitrogen', 14.5, 99.70, 5, '2025-02-09', '2025-02-23', 27, 'Hybrid', 'In Use', 'VS331186');
+INSERT INTO container VALUES ('C74708', 'Thermal Shipper', 393, 78.5, 'Return', 'Dry Ice', 23.7, 78.90, 3, '2025-02-11', '2025-02-24', 26, 'External', 'Available', 'VS458593');
+INSERT INTO container VALUES ('C95582', 'Cryo Container', 377, 35.3, 'Return', 'Liquid Nitrogen', 16.9, 39.20, 1, '2025-02-14', '2025-02-21', 97, 'Hybrid', 'Available', 'VS111220');
+INSERT INTO container VALUES ('C17800', 'Ultra-Low Freezer', 240, 115.9, 'In Transit', 'Dry Ice', 21.9, 81.70, 2, '2025-02-11', '2025-02-24', 80, 'Hybrid', 'Available', 'VS706874');
+INSERT INTO container VALUES ('C84530', 'Cryo Container', 462, 47.8, 'In Transit', 'Dry Ice', 48.4, 85.30, 2, '2025-02-15', '2025-02-23', 70, 'External', 'Available', 'VS807341');
+INSERT INTO container VALUES ('C18060', 'Thermal Shipper', 462, 38.1, 'In Transit', 'Dry Ice', 40.4, 86.20, 1, '2025-02-18', '2025-02-22', 86, 'Battery', 'Available', 'VS126297');
+INSERT INTO container VALUES ('C41615', 'Cryo Container', 291, 121.9, 'Delivered', 'Dry Ice', 39, 85.70, 1, '2025-02-10', '2025-02-20', 51, 'External', 'In Use', 'VS891332');
+INSERT INTO container VALUES ('C30520', 'Ultra-Low Freezer', 125, 28, 'Delivered', 'Phase Change Material', 13.6, 43.30, 4, '2025-02-17', '2025-02-23', 55, 'External', 'Available', 'VS713548');
+INSERT INTO container VALUES ('C37076', 'Ultra-Low Freezer', 423, 156.9, 'Delivered', 'Phase Change Material', 44.2, 46.10, 0, '2025-02-18', '2025-02-22', 92, 'External', 'In Use', 'VS478361');
+INSERT INTO container VALUES ('C12953', 'Ultra-Low Freezer', 303, 98.5, 'Active', 'Liquid Nitrogen', 30.8, 31.60, 1, '2025-02-11', '2025-02-21', 87, 'Battery', 'In Use', 'VS307079');
+INSERT INTO container VALUES ('C22047', 'Thermal Shipper', 380, 115.7, 'Delivered', 'Dry Ice', 24.1, 42.40, 0, '2025-02-10', '2025-02-21', 22, 'Battery', 'In Use', 'VS692998');
+INSERT INTO container VALUES ('C68958', 'Cryo Container', 202, 55.3, 'Delivered', 'Phase Change Material', 27.3, 38.50, 3, '2025-02-13', '2025-02-21', 26, 'Battery', 'Not Available', 'VS802392');
+INSERT INTO container VALUES ('C32858', 'Thermal Shipper', 223, 187, 'Active', 'Dry Ice', 33.7, 66.10, 5, '2025-02-18', '2025-02-22', 88, 'Hybrid', 'Available', 'VS328536');
+INSERT INTO container VALUES ('C33712', 'Thermal Shipper', 61, 59.1, 'In Transit', 'Dry Ice', 15, 43.10, 2, '2025-02-19', '2025-02-23', 99, 'External', 'Available', 'VS256156');
+INSERT INTO container VALUES ('C11970', 'Cryo Container', 66, 187.7, 'In Transit', 'Phase Change Material', 47.2, 28.10, 5, '2025-02-17', '2025-02-20', 2, 'External', 'In Use', 'VS262005');
+INSERT INTO container VALUES ('C16721', 'Ultra-Low Freezer', 159, 111.1, 'In Transit', 'Liquid Nitrogen', 45.5, 32.20, 5, '2025-02-14', '2025-02-22', 89, 'External', 'In Use', 'VS272702');
+INSERT INTO container VALUES ('C31223', 'Cryo Container', 118, 47.3, 'In Transit', 'Phase Change Material', 42.4, 81.20, 4, '2025-02-15', '2025-02-22', 74, 'External', 'Available', 'VS602740');
+INSERT INTO datalogger VALUES ('DL3959', 'Malfunction', 1, 'Failed', '2025-02-19 08:02:08', 84.7, '2025-06-24', '5.2.4', 'Pending', 'Poor', 71, 81, 989, 'Good', 'RF', 'Pending', 8, 'C62575', 'VS113526');
+INSERT INTO datalogger VALUES ('DL5704', 'Battery Low', 5, 'Real-time', '2025-02-19 07:45:08', 94.5, '2025-07-26', '3.8.6', 'Failed', 'Poor', 19, 415, 19, 'Excellent', 'Bluetooth', 'Failed', 24, 'C72441', 'VS504822');
+INSERT INTO datalogger VALUES ('DL8495', 'Active', 5, 'Real-time', '2025-02-19 08:26:08', 86.8, '2025-10-11', '5.9.7', 'Failed', 'Good', 24, 607, 157, 'Good', 'RF', 'Success', 1, 'C63415', 'VS906145');
+INSERT INTO datalogger VALUES ('DL3828', 'Malfunction', 1, 'Failed', '2025-02-19 07:54:08', 93.9, '2025-10-24', '5.7.7', 'Current', 'Poor', 57, 155, 253, 'Excellent', 'Satellite', 'Success', 24, 'C17412', 'VS326481');
+INSERT INTO datalogger VALUES ('DL4510', 'Battery Low', 30, 'Real-time', '2025-02-19 07:44:08', 92.1, '2025-07-23', '2.9.8', 'Current', 'Good', 15, 346, 53, 'Poor', 'GSM', 'Pending', 4, 'C22121', 'VS271193');
+INSERT INTO datalogger VALUES ('DL7097', 'Malfunction', 5, 'Delayed', '2025-02-19 08:16:08', 94.5, '2025-06-18', '3.8.7', 'Pending', 'Fair', 82, 485, 97, 'Excellent', 'Satellite', 'Failed', 1, 'C21719', 'VS458136');
+INSERT INTO datalogger VALUES ('DL6774', 'Battery Low', 10, 'Failed', '2025-02-19 08:30:08', 83.1, '2025-06-10', '1.8.7', 'Current', 'Poor', 15, 206, 903, 'Good', 'Bluetooth', 'Failed', 4, 'C76653', 'VS817098');
+INSERT INTO datalogger VALUES ('DL2556', 'Malfunction', 10, 'Real-time', '2025-02-19 08:21:08', 92.7, '2025-05-01', '1.4.2', 'Failed', 'Fair', 34, 693, 504, 'Excellent', 'Satellite', 'Success', 12, 'C47347', 'VS586066');
+INSERT INTO datalogger VALUES ('DL2649', 'Battery Low', 15, 'Delayed', '2025-02-19 07:35:08', 87.6, '2025-10-17', '3.6.6', 'Pending', 'Fair', 25, 125, 734, 'Good', 'GSM', 'Failed', 8, 'C70184', 'VS331186');
+INSERT INTO datalogger VALUES ('DL2545', 'Active', 15, 'Real-time', '2025-02-19 08:07:08', 85, '2025-05-26', '1.4.3', 'Failed', 'Poor', 1, 636, 606, 'Excellent', 'GSM', 'Success', 1, 'C74708', 'VS458593');
+INSERT INTO datalogger VALUES ('DL8785', 'Active', 15, 'Failed', '2025-02-19 08:22:08', 88.6, '2025-03-10', '5.7.8', 'Failed', 'Poor', 22, 379, 525, 'Excellent', 'GSM', 'Success', 24, 'C95582', 'VS111220');
+INSERT INTO datalogger VALUES ('DL5926', 'Active', 10, 'Failed', '2025-02-19 08:00:08', 83.2, '2025-04-09', '2.4.7', 'Current', 'Good', 92, 378, 34, 'Excellent', 'GSM', 'Failed', 1, 'C17800', 'VS706874');
+INSERT INTO datalogger VALUES ('DL2927', 'Active', 30, 'Delayed', '2025-02-19 08:03:08', 90.8, '2025-08-26', '4.2.1', 'Failed', 'Poor', 49, 540, 730, 'None', 'GSM', 'Pending', 12, 'C84530', 'VS807341');
+INSERT INTO datalogger VALUES ('DL5190', 'Malfunction', 5, 'Real-time', '2025-02-19 08:28:08', 92.8, '2025-03-31', '3.5.4', 'Current', 'Good', 16, 615, 390, 'Excellent', 'Satellite', 'Success', 1, 'C18060', 'VS126297');
+INSERT INTO datalogger VALUES ('DL4039', 'Active', 15, 'Failed', '2025-02-19 08:13:08', 91.8, '2025-07-15', '3.6.6', 'Failed', 'Poor', 83, 565, 198, 'Good', 'GSM', 'Success', 1, 'C41615', 'VS891332');
+INSERT INTO datalogger VALUES ('DL5041', 'Active', 10, 'Failed', '2025-02-19 07:41:08', 95, '2026-01-16', '2.8.8', 'Pending', 'Fair', 92, 867, 969, 'Poor', 'Bluetooth', 'Pending', 8, 'C30520', 'VS713548');
+INSERT INTO datalogger VALUES ('DL3200', 'Malfunction', 1, 'Delayed', '2025-02-19 07:42:08', 86.9, '2025-11-12', '2.5.9', 'Pending', 'Fair', 91, 332, 388, 'Good', 'Satellite', 'Pending', 1, 'C37076', 'VS478361');
+INSERT INTO datalogger VALUES ('DL7755', 'Battery Low', 5, 'Failed', '2025-02-19 08:20:08', 98.4, '2025-05-14', '4.4.6', 'Pending', 'Fair', 82, 445, 16, 'Excellent', 'GSM', 'Success', 24, 'C12953', 'VS307079');
+INSERT INTO datalogger VALUES ('DL2009', 'Active', 15, 'Real-time', '2025-02-19 07:44:08', 86.5, '2025-11-04', '4.5.3', 'Failed', 'Fair', 6, 933, 102, 'Excellent', 'GSM', 'Success', 4, 'C22047', 'VS692998');
+INSERT INTO datalogger VALUES ('DL8328', 'Battery Low', 1, 'Failed', '2025-02-19 08:32:08', 96.1, '2025-07-15', '1.6.2', 'Pending', 'Fair', 19, 992, 199, 'Excellent', 'Bluetooth', 'Pending', 8, 'C68958', 'VS802392');
+INSERT INTO datalogger VALUES ('DL3116', 'Battery Low', 10, 'Failed', '2025-02-19 08:18:08', 88.2, '2025-08-17', '2.1.3', 'Failed', 'Good', 72, 476, 872, 'Excellent', 'Bluetooth', 'Success', 24, 'C32858', 'VS328536');
+INSERT INTO datalogger VALUES ('DL3821', 'Battery Low', 5, 'Real-time', '2025-02-19 08:11:08', 97.5, '2025-04-14', '1.8.7', 'Current', 'Good', 19, 456, 581, 'Good', 'GSM', 'Pending', 24, 'C33712', 'VS256156');
+INSERT INTO datalogger VALUES ('DL6046', 'Active', 30, 'Failed', '2025-02-19 07:47:08', 93.7, '2025-11-05', '5.3.6', 'Current', 'Good', 60, 311, 854, 'Good', 'RF', 'Pending', 12, 'C11970', 'VS262005');
+INSERT INTO datalogger VALUES ('DL7408', 'Battery Low', 15, 'Delayed', '2025-02-19 08:17:08', 91.8, '2025-06-04', '1.2.2', 'Failed', 'Fair', 16, 940, 125, 'Good', 'GSM', 'Pending', 4, 'C16721', 'VS272702');
+INSERT INTO datalogger VALUES ('DL3552', 'Active', 30, 'Real-time', '2025-02-19 07:36:08', 93.1, '2025-03-25', '2.5.8', 'Current', 'Good', 69, 949, 706, 'Good', 'RF', 'Success', 8, 'C31223', 'VS602740');
+INSERT INTO transportinfo VALUES ('V7868', 'Refrigerated Truck', -61.5, 0, 9499.00, 2553.00, '2025-02-22 01:32:08', 'Greenchester', 'Shawnburgh', 'East Dannymouth', 'Active', 3.048702, 92.258665, 8016.9, 30, '2025-02-19 08:31:08', 'Road', 'Garcia, Carpenter and Porter', 'ISO 9001', 'VS113526', 'C62575');
+INSERT INTO transportinfo VALUES ('V2120', 'Cargo Aircraft', -69.4, 35, 8010.00, 4753.00, '2025-02-22 03:32:08', 'Jessicamouth', 'Port Bettyfort', 'Tammybury', 'Lost', -80.058401, -160.89993, 6461.8, 30, '2025-02-19 08:02:08', 'Road', 'Castaneda-Ray', 'ISO 9001', 'VS504822', 'C72441');
+INSERT INTO transportinfo VALUES ('V6213', 'Refrigerated Truck', -64.2, 47, 9988.00, 4388.00, '2025-02-21 00:32:08', 'West Sabrina', 'New Benjamin', 'Richardsontown', 'Active', 39.949221, 179.238615, 1289.3, 5, '2025-02-19 08:13:08', 'Road', 'Becker Group', 'GDP', 'VS906145', 'C63415');
+INSERT INTO transportinfo VALUES ('V6332', 'Reefer Container', -88.4, 112, 4672.00, 2369.00, '2025-02-20 01:32:08', 'Robertstad', 'North Richardmouth', 'West Dan', 'Active', -64.135245, -98.167355, 5213.9, 30, '2025-02-19 08:02:08', 'Sea', 'Johnson Inc', 'ISO 9001', 'VS271193', 'C22121');
+INSERT INTO transportinfo VALUES ('V3280', 'Refrigerated Truck', -66.4, 552, 5036.00, 2079.00, '2025-02-20 16:32:08', 'South Jacqueline', 'Moorechester', 'Benjaminfurt', 'Limited', 71.044001, -58.267095, 728.9, 30, '2025-02-19 08:24:08', 'Air', 'Hurley, Mullins and Campbell', 'CEIV Pharma', 'VS326481', 'C17412');
+INSERT INTO transportinfo VALUES ('V8574', 'Reefer Container', -77.6, 61, 9305.00, 3636.00, '2025-02-21 23:32:08', 'New Travis', 'Port Rhondaville', 'Lake William', 'Lost', -5.683234, -137.248469, 93.1, 30, '2025-02-19 08:05:08', 'Rail', 'Bullock-Garrett', 'ISO 9001', 'VS458136', 'C21719');
+INSERT INTO transportinfo VALUES ('V6144', 'Refrigerated Truck', -83.1, 111, 901.00, 409.00, '2025-02-20 07:32:08', 'East Amberville', 'Christopherchester', 'West Stephanie', 'Limited', 36.526173, 57.314981, 5161.3, 30, '2025-02-19 08:09:08', 'Sea', 'Chavez-Diaz', 'ISO 9001', 'VS817098', 'C76653');
+INSERT INTO transportinfo VALUES ('V8588', 'Reefer Container', -86.6, 25, 294.00, 4120.00, '2025-02-21 20:32:08', 'Thomaston', 'Hoffmanstad', 'North Joshuaton', 'Limited', -17.830483, -63.995344, 3124.7, 15, '2025-02-19 08:24:08', 'Rail', 'Rodriguez-Caldwell', 'GDP', 'VS586066', 'C47347');
+INSERT INTO transportinfo VALUES ('V8587', 'Cargo Aircraft', -61.4, 89, 2720.00, 864.00, '2025-02-22 06:32:08', 'New Jasmine', 'Lake Loriview', 'Millerbury', 'Lost', 39.775949, -64.375038, 5564.3, 15, '2025-02-19 08:19:08', 'Road', 'Randall Ltd', 'ISO 9001', 'VS331186', 'C70184');
+INSERT INTO transportinfo VALUES ('V9408', 'Reefer Container', -67.2, 95, 381.00, 4548.00, '2025-02-20 10:32:08', 'New Jessicaview', 'Payneland', 'Joshuaberg', 'Active', -32.350902, 134.800078, 8500.1, 15, '2025-02-19 08:30:08', 'Rail', 'Garcia, Campbell and Carrillo', 'CEIV Pharma', 'VS458593', 'C74708');
+INSERT INTO transportinfo VALUES ('V6062', 'Reefer Container', -71, 85, 4070.00, 1767.00, '2025-02-20 10:32:08', 'Palmertown', 'South Allen', 'West Emilybury', 'Lost', 20.107037, 148.385567, 6119.9, 15, '2025-02-19 08:26:08', 'Road', 'Hernandez, Arias and Hill', 'CEIV Pharma', 'VS111220', 'C95582');
+INSERT INTO transportinfo VALUES ('V2173', 'Cargo Aircraft', -71.6, 47, 4504.00, 3263.00, '2025-02-19 13:32:08', 'East Hannah', 'Fergusonbury', 'Reidbury', 'Active', 47.442706, -125.623721, 3984.1, 10, '2025-02-19 08:24:08', 'Rail', 'Morrison Group', 'ISO 9001', 'VS706874', 'C17800');
+INSERT INTO transportinfo VALUES ('V6166', 'Refrigerated Truck', -67.9, 39, 9898.00, 1915.00, '2025-02-19 23:32:08', 'Stevenfort', 'Lake Aaronhaven', 'Wadeland', 'Limited', -33.612445, 4.297009, 8222.6, 10, '2025-02-19 08:15:08', 'Sea', 'Hill, Burns and Watkins', 'CEIV Pharma', 'VS807341', 'C84530');
+INSERT INTO transportinfo VALUES ('V1564', 'Reefer Container', -82.3, 57, 8308.00, 3760.00, '2025-02-19 09:32:08', 'Hallside', 'Allisonmouth', 'North Michaelshire', 'Limited', 67.906826, 109.853236, 9885.2, 30, '2025-02-19 08:04:08', 'Road', 'Kelly-Woods', 'GDP', 'VS126297', 'C18060');
+INSERT INTO transportinfo VALUES ('V3166', 'Refrigerated Truck', -71.2, 9, 8505.00, 4658.00, '2025-02-21 23:32:08', 'Jenniferburgh', 'East Derek', 'Mistyborough', 'Limited', 62.111932, 76.632818, 1307.1, 5, '2025-02-19 08:02:08', 'Road', 'Mcneil-Rosario', 'ISO 9001', 'VS891332', 'C41615');
+INSERT INTO transportinfo VALUES ('V5381', 'Cargo Aircraft', -69.2, 111, 9842.00, 3167.00, '2025-02-22 04:32:08', 'Carlosview', 'Port Jennifer', 'East Jontown', 'Active', 69.342269, 114.666039, 4087.2, 10, '2025-02-19 08:31:08', 'Road', 'Mcdonald, Cook and Gilbert', 'GDP', 'VS713548', 'C30520');
+INSERT INTO transportinfo VALUES ('V5756', 'Reefer Container', -76.6, 62, 9719.00, 1334.00, '2025-02-20 15:32:08', 'Garnerchester', 'Adrianaton', 'South Paula', 'Active', -62.570193, -85.561081, 25.8, 30, '2025-02-19 08:29:08', 'Road', 'Williams, Mendoza and Johnson', 'CEIV Pharma', 'VS478361', 'C37076');
+INSERT INTO transportinfo VALUES ('V9802', 'Reefer Container', -89.1, 758, 7677.00, 1386.00, '2025-02-20 04:32:08', 'Hammondfurt', 'Stephenshire', 'New Isaac', 'Lost', -42.001658, -158.950376, 3123.2, 15, '2025-02-19 08:05:08', 'Air', 'Pierce, Pace and Price', 'ISO 9001', 'VS307079', 'C12953');
+INSERT INTO transportinfo VALUES ('V1011', 'Cargo Aircraft', -66.5, 60, 9987.00, 4503.00, '2025-02-20 17:32:08', 'Port Gregory', 'East Robin', 'New Conniefurt', 'Limited', 84.144038, 47.287548, 4144.7, 30, '2025-02-19 08:10:08', 'Rail', 'Taylor Inc', 'GDP', 'VS692998', 'C22047');
+INSERT INTO transportinfo VALUES ('V9785', 'Reefer Container', -71, 54, 3229.00, 688.00, '2025-02-21 16:32:08', 'North Jesushaven', 'Savannahtown', 'Andrewshire', 'Active', -71.19558, -49.262081, 3603.5, 10, '2025-02-19 08:16:08', 'Rail', 'Hernandez-Mann', 'CEIV Pharma', 'VS802392', 'C68958');
+INSERT INTO transportinfo VALUES ('V8412', 'Reefer Container', -90, 104, 5100.00, 147.00, '2025-02-22 05:32:08', 'Ryanview', 'West Randy', 'North Luis', 'Limited', 57.002414, 137.856598, 4424.5, 30, '2025-02-19 08:27:08', 'Road', 'Sellers-Ramirez', 'ISO 9001', 'VS328536', 'C32858');
+INSERT INTO transportinfo VALUES ('V3077', 'Cargo Aircraft', -79.2, 43, 8718.00, 4761.00, '2025-02-21 14:32:08', 'East Andrew', 'New Robert', 'New Caleb', 'Lost', -62.003068, 131.936409, 3908.1, 10, '2025-02-19 08:17:08', 'Rail', 'Bowman-Patel', 'GDP', 'VS256156', 'C33712');
+INSERT INTO transportinfo VALUES ('V3754', 'Reefer Container', -67.8, 51, 9873.00, 2021.00, '2025-02-19 21:32:08', 'West Melissaborough', 'East Dylanfort', 'Lake Veronica', 'Active', -38.579576, -93.716756, 7652, 15, '2025-02-19 08:30:08', 'Road', 'Mcguire Inc', 'GDP', 'VS262005', 'C11970');
+INSERT INTO transportinfo VALUES ('V3496', 'Refrigerated Truck', -71.3, 522, 6914.00, 4256.00, '2025-02-21 00:32:08', 'North Sharon', 'Port Jessicafort', 'South Henry', 'Lost', -81.143335, -120.964152, 4953, 10, '2025-02-19 08:02:08', 'Air', 'Montgomery, Mercer and Fuller', 'ISO 9001', 'VS272702', 'C16721');
+INSERT INTO transportinfo VALUES ('V4397', 'Cargo Aircraft', -66.4, 780, 4227.00, 432.00, '2025-02-19 14:32:08', 'Charlesfurt', 'Jessicaburgh', 'New Tina', 'Limited', 55.60843, 76.347137, 730.4, 30, '2025-02-19 08:22:08', 'Air', 'Dominguez and Sons', 'GDP', 'VS602740', 'C31223');
+INSERT INTO vaccinedetails VALUES (1, 'Viral Vector', 'Sinovac', 'B14726', '2024-12-14', '2026-01-05', 50097, 4717, 10, 47170, 'VS113526', 'C62575');
+INSERT INTO vaccinedetails VALUES (677, 'Inactivated', 'AstraZeneca', 'B38623', '2024-09-11', '2025-12-07', 74877, 5024, 1, 5024, 'VS504822', 'C72441');
+INSERT INTO vaccinedetails VALUES (681, 'Viral Vector', 'BioNTech', 'B95283', '2024-11-04', '2026-04-07', 17747, 7707, 10, 77070, 'VS906145', 'C63415');
 INSERT INTO vaccinedetails VALUES (158, 'Viral Vector', 'BioNTech', 'B90293', '2025-01-03', '2026-02-17', 62393, 8128, 10, 81280, 'VS271193', 'C22121');
-INSERT INTO vaccinedetails VALUES (297, 'Viral Vector', 'Novavax', 'B36636', '2024-10-20', '2026-08-26', 48022, 2787, 10, 27870, 'VS917929', 'C31390');
-INSERT INTO vaccinedetails VALUES (298, 'Inactivated', 'BioNTech', 'B64150', '2024-10-05', '2025-10-15', 98300, 264, 1, 264, 'VS549836', 'C49780');
-INSERT INTO vaccinedetails VALUES (699, 'Viral Vector', 'Sinovac', 'B11557', '2024-12-09', '2026-11-14', 23587, 3687, 5, 18435, 'VS667321', 'C15477');
-INSERT INTO vaccinedetails VALUES (561, 'Viral Vector', 'Novavax', 'B31646', '2024-09-12', '2026-02-09', 32160, 3445, 10, 34450, 'VS965398', 'C37621');
-INSERT INTO vaccinedetails VALUES (569, 'Inactivated', 'Novavax', 'B90697', '2024-10-22', '2025-11-13', 62751, 6004, 5, 30020, 'VS623509', 'C56621');
-INSERT INTO vaccinedetails VALUES (183, 'mRNA', 'AstraZeneca', 'B97842', '2025-01-08', '2026-01-23', 59715, 5865, 1, 5865, 'VS459612', 'C87438');
-INSERT INTO vaccinedetails VALUES (862, 'Inactivated', 'BioNTech', 'B72139', '2024-12-18', '2025-10-28', 76318, 4092, 1, 4092, 'VS764508', 'C91492');
-INSERT INTO vaccinedetails VALUES (866, 'mRNA', 'Novavax', 'B77182', '2025-01-10', '2026-02-19', 1051, 6183, 1, 6183, 'VS246704', 'C93510');
-INSERT INTO vaccinedetails VALUES (581, 'Protein Subunit', 'Moderna', 'B92118', '2024-12-05', '2025-09-28', 64957, 2346, 5, 11730, 'VS355273', 'C42359');
-INSERT INTO vaccinedetails VALUES (59, 'mRNA', 'Novavax', 'B19750', '2024-10-05', '2027-01-27', 13967, 4609, 1, 4609, 'VS641124', 'C43993');
-INSERT INTO vaccinedetails VALUES (323, 'Viral Vector', 'AstraZeneca', 'B25056', '2024-11-05', '2026-02-27', 10380, 4139, 1, 4139, 'VS653050', 'C33460');
-INSERT INTO vaccinedetails VALUES (199, 'Protein Subunit', 'Sinovac', 'B98029', '2024-11-06', '2026-02-18', 69441, 9450, 5, 47250, 'VS989808', 'C60851');
-INSERT INTO vaccinedetails VALUES (207, 'Protein Subunit', 'Moderna', 'B19602', '2024-08-23', '2026-03-26', 90144, 6246, 1, 6246, 'VS477010', 'C16264');
-INSERT INTO vaccinedetails VALUES (607, 'Protein Subunit', 'BioNTech', 'B73645', '2024-10-07', '2026-12-13', 98006, 9092, 10, 90920, 'VS905830', 'C51228');
-INSERT INTO vaccinedetails VALUES (628, 'Inactivated', 'Moderna', 'B47524', '2024-09-25', '2026-10-13', 76433, 9413, 5, 47065, 'VS631050', 'C53026');
-INSERT INTO vaccinedetails VALUES (366, 'Viral Vector', 'AstraZeneca', 'B84182', '2024-11-03', '2026-10-02', 28305, 8676, 10, 86760, 'VS674581', 'C59953');
-INSERT INTO vaccinedetails VALUES (773, 'Inactivated', 'BioNTech', 'B54656', '2024-10-22', '2026-07-23', 75931, 3760, 1, 3760, 'VS632691', 'C96872');
-INSERT INTO vaccinedetails VALUES (520, 'Protein Subunit', 'Novavax', 'B20614', '2024-12-09', '2026-09-24', 86701, 7642, 1, 7642, 'VS412628', 'C53757');
+INSERT INTO vaccinedetails VALUES (689, 'Inactivated', 'Novavax', 'B14296', '2024-11-24', '2026-12-21', 15005, 5885, 1, 5885, 'VS326481', 'C17412');
+INSERT INTO vaccinedetails VALUES (29, 'mRNA', 'Novavax', 'B20281', '2024-10-15', '2025-12-15', 56731, 9884, 5, 49420, 'VS458136', 'C21719');
+INSERT INTO vaccinedetails VALUES (836, 'Inactivated', 'BioNTech', 'B61343', '2024-09-18', '2026-12-11', 13033, 870, 5, 4350, 'VS817098', 'C76653');
+INSERT INTO vaccinedetails VALUES (432, 'Inactivated', 'BioNTech', 'B55661', '2024-12-09', '2026-04-14', 11035, 3217, 1, 3217, 'VS586066', 'C47347');
+INSERT INTO vaccinedetails VALUES (565, 'mRNA', 'BioNTech', 'B35311', '2024-09-03', '2025-09-15', 17476, 2147, 1, 2147, 'VS331186', 'C70184');
+INSERT INTO vaccinedetails VALUES (850, 'Viral Vector', 'AstraZeneca', 'B11785', '2025-01-18', '2025-11-06', 77972, 5342, 10, 53420, 'VS458593', 'C74708');
+INSERT INTO vaccinedetails VALUES (854, 'Viral Vector', 'Sinovac', 'B96716', '2025-01-06', '2026-12-29', 20029, 407, 5, 2035, 'VS111220', 'C95582');
+INSERT INTO vaccinedetails VALUES (47, 'mRNA', 'BioNTech', 'B30494', '2024-12-22', '2026-11-17', 38683, 6808, 5, 34040, 'VS706874', 'C17800');
+INSERT INTO vaccinedetails VALUES (185, 'Inactivated', 'Moderna', 'B90911', '2024-10-06', '2026-07-06', 45978, 4350, 1, 4350, 'VS807341', 'C84530');
+INSERT INTO vaccinedetails VALUES (863, 'mRNA', 'AstraZeneca', 'B84339', '2024-10-19', '2026-02-01', 74729, 7256, 5, 36280, 'VS126297', 'C18060');
+INSERT INTO vaccinedetails VALUES (451, 'Viral Vector', 'BioNTech', 'B26268', '2024-12-15', '2025-08-25', 99829, 7497, 5, 37485, 'VS891332', 'C41615');
+INSERT INTO vaccinedetails VALUES (726, 'Inactivated', 'BioNTech', 'B21544', '2024-12-20', '2026-06-18', 23391, 4466, 1, 4466, 'VS713548', 'C30520');
+INSERT INTO vaccinedetails VALUES (196, 'Protein Subunit', 'Moderna', 'B40465', '2024-09-05', '2026-10-17', 25661, 3557, 10, 35570, 'VS478361', 'C37076');
+INSERT INTO vaccinedetails VALUES (590, 'mRNA', 'Sinovac', 'B43584', '2025-01-09', '2027-01-12', 34886, 1170, 10, 11700, 'VS307079', 'C12953');
+INSERT INTO vaccinedetails VALUES (593, 'Protein Subunit', 'Sinovac', 'B77898', '2024-11-12', '2026-03-25', 74327, 6392, 10, 63920, 'VS692998', 'C22047');
+INSERT INTO vaccinedetails VALUES (884, 'mRNA', 'Sinovac', 'B13094', '2024-11-12', '2027-01-27', 86972, 2219, 10, 22190, 'VS802392', 'C68958');
+INSERT INTO vaccinedetails VALUES (93, 'Viral Vector', 'AstraZeneca', 'B48971', '2024-10-24', '2026-01-02', 9240, 2670, 10, 26700, 'VS328536', 'C32858');
+INSERT INTO vaccinedetails VALUES (910, 'Inactivated', 'AstraZeneca', 'B56217', '2024-10-18', '2025-10-28', 66575, 7112, 10, 71120, 'VS256156', 'C33712');
+INSERT INTO vaccinedetails VALUES (911, 'Inactivated', 'Sinovac', 'B91883', '2024-10-19', '2025-08-22', 69713, 4575, 5, 22875, 'VS262005', 'C11970');
+INSERT INTO vaccinedetails VALUES (791, 'Viral Vector', 'Novavax', 'B39937', '2024-09-14', '2026-05-05', 13996, 1896, 1, 1896, 'VS272702', 'C16721');
+INSERT INTO vaccinedetails VALUES (796, 'Inactivated', 'Sinovac', 'B47884', '2024-11-24', '2025-12-19', 53675, 2823, 1, 2823, 'VS602740', 'C31223');
+INSERT INTO regulatoryandmaintenance VALUES (1, 'Overdue', '2025-02-05', '2025-03-02', 'Expired', '2024-11-12', '2025-04-30', 'Missing', 84.7, 'High Risk', 2, 'Escalated', 'Teresa Benson', '868-426-9972x25284', '+1-363-545-7828x013', '2025-02-16', '2025-03-10', 'Fail', 'None Required', 'Under Review', 'In Process', 'Hybrid', 'VS113526', 'V7868');
+INSERT INTO regulatoryandmaintenance VALUES (677, 'Overdue', '2024-12-29', '2025-03-02', 'Due', '2024-11-22', '2025-08-10', 'Missing', 19.8, 'Low Risk', 4, 'Pending', 'Jacob Aguirre', '001-392-576-6450x61427', '931.374.1432x17697', '2025-01-27', '2025-03-08', 'Fail', 'Pending', 'Planned', 'Validated', 'Electronic', 'VS504822', 'V2120');
+INSERT INTO regulatoryandmaintenance VALUES (681, 'Due', '2024-12-14', '2025-04-29', 'Valid', '2024-09-21', '2025-07-08', 'Partial', 2, 'High Risk', 5, 'Escalated', 'Savannah Haynes', '+1-968-258-1593x086', '(219)959-7627', '2025-01-25', '2025-03-17', 'Pass', 'Pending', 'Under Review', 'In Process', 'Manual', 'VS906145', 'V6213');
+INSERT INTO regulatoryandmaintenance VALUES (158, 'Overdue', '2025-01-01', '2025-03-17', 'Valid', '2024-11-21', '2025-06-09', 'Missing', 27, 'High Risk', 0, 'Pending', 'Anne Mccoy', '+1-497-406-4207x79630', '001-538-235-4771x17532', '2025-02-12', '2025-03-01', 'Pass', 'None Required', 'Planned', 'Failed', 'Electronic', 'VS271193', 'V6332');
+INSERT INTO regulatoryandmaintenance VALUES (689, 'Overdue', '2024-12-01', '2025-04-18', 'Expired', '2024-10-03', '2025-05-24', 'Partial', 45.9, 'High Risk', 3, 'Pending', 'David Hickman', '001-608-817-4957', '+1-781-809-0310x6587', '2025-01-22', '2025-03-05', 'Conditional', 'Completed', 'Under Review', 'Validated', 'Hybrid', 'VS326481', 'V3280');
+INSERT INTO regulatoryandmaintenance VALUES (29, 'Overdue', '2025-02-03', '2025-02-24', 'Valid', '2025-01-25', '2025-03-26', 'Partial', 42.9, 'Medium Risk', 4, 'Resolved', 'Kevin Hall II', '+1-416-443-0075x39733', '001-984-678-3772x309', '2025-02-05', '2025-02-26', 'Fail', 'Pending', 'Implemented', 'Failed', 'Hybrid', 'VS458136', 'V8574');
+INSERT INTO regulatoryandmaintenance VALUES (836, 'Due', '2025-01-27', '2025-03-05', 'Due', '2024-10-03', '2025-04-12', 'Partial', 22, 'High Risk', 4, 'Escalated', 'William Keller', '+1-589-695-9609x90800', '(510)255-2011', '2025-02-15', '2025-02-20', 'Pass', 'Pending', 'Under Review', 'Failed', 'Electronic', 'VS817098', 'V6144');
+INSERT INTO regulatoryandmaintenance VALUES (432, 'Up to Date', '2025-02-10', '2025-02-22', 'Expired', '2024-10-22', '2025-06-30', 'Complete', 3.1, 'Low Risk', 0, 'Resolved', 'Miss Gina Mason DDS', '(257)267-1308', '(429)497-2928x03209', '2025-02-11', '2025-03-18', 'Pass', 'Completed', 'Under Review', 'In Process', 'Electronic', 'VS586066', 'V8588');
+INSERT INTO regulatoryandmaintenance VALUES (565, 'Overdue', '2024-12-18', '2025-04-14', 'Valid', '2024-10-07', '2025-03-11', 'Missing', 58.5, 'High Risk', 2, 'Pending', 'Abigail Cantrell', '001-520-952-4202x0982', '+1-254-722-5005', '2025-02-07', '2025-03-04', 'Pass', 'Completed', 'Implemented', 'In Process', 'Hybrid', 'VS331186', 'V8587');
+INSERT INTO regulatoryandmaintenance VALUES (850, 'Up to Date', '2025-02-17', '2025-03-28', 'Valid', '2024-11-22', '2025-04-10', 'Partial', 38.5, 'High Risk', 1, 'Pending', 'Brett Nelson', '001-447-568-2000x76397', '+1-483-722-0756x40140', '2025-02-16', '2025-03-03', 'Fail', 'Completed', 'Implemented', 'Failed', 'Hybrid', 'VS458593', 'V9408');
+INSERT INTO regulatoryandmaintenance VALUES (854, 'Up to Date', '2025-01-28', '2025-04-23', 'Due', '2024-11-26', '2025-05-08', 'Partial', 16.9, 'High Risk', 1, 'Escalated', 'Kristi Jones', '739.926.3684x67551', '(496)660-1545', '2025-01-20', '2025-03-05', 'Conditional', 'Completed', 'Implemented', 'Validated', 'Manual', 'VS111220', 'V6062');
+INSERT INTO regulatoryandmaintenance VALUES (47, 'Overdue', '2025-02-07', '2025-05-13', 'Due', '2024-12-16', '2025-03-03', 'Complete', 0.6, 'Medium Risk', 5, 'Pending', 'James Johnston', '954-715-7653x9564', '(343)636-3715x531', '2025-01-26', '2025-02-21', 'Pass', 'None Required', 'Under Review', 'Failed', 'Manual', 'VS706874', 'V2173');
+INSERT INTO regulatoryandmaintenance VALUES (185, 'Up to Date', '2025-01-27', '2025-05-12', 'Expired', '2024-09-10', '2025-08-01', 'Partial', 83.7, 'Low Risk', 1, 'Pending', 'Nicholas Barrera', '461.931.9443x3324', '+1-882-935-0687x0004', '2025-02-14', '2025-02-23', 'Fail', 'Pending', 'Planned', 'In Process', 'Hybrid', 'VS807341', 'V6166');
+INSERT INTO regulatoryandmaintenance VALUES (863, 'Up to Date', '2024-12-06', '2025-05-09', 'Expired', '2025-01-22', '2025-05-19', 'Missing', 67.9, 'Medium Risk', 0, 'Pending', 'Elizabeth Watkins', '680.923.2401', '001-348-786-1517x92971', '2025-01-28', '2025-03-08', 'Conditional', 'Pending', 'Under Review', 'Validated', 'Hybrid', 'VS126297', 'V1564');
+INSERT INTO regulatoryandmaintenance VALUES (451, 'Overdue', '2025-01-17', '2025-05-20', 'Expired', '2024-09-10', '2025-07-10', 'Partial', 47.3, 'Medium Risk', 0, 'Pending', 'David Stephens', '001-804-261-4204x5095', '492-958-6109x80240', '2025-02-04', '2025-03-04', 'Pass', 'Completed', 'Planned', 'Failed', 'Manual', 'VS891332', 'V3166');
+INSERT INTO regulatoryandmaintenance VALUES (726, 'Due', '2024-12-22', '2025-04-29', 'Expired', '2024-12-16', '2025-07-12', 'Missing', 46.9, 'Medium Risk', 0, 'Pending', 'Gary Jackson', '001-861-666-9323', '648-301-2199', '2025-02-14', '2025-03-11', 'Fail', 'Completed', 'Planned', 'Failed', 'Manual', 'VS713548', 'V5381');
+INSERT INTO regulatoryandmaintenance VALUES (196, 'Overdue', '2025-01-17', '2025-03-03', 'Expired', '2024-12-30', '2025-04-15', 'Complete', 21.2, 'Medium Risk', 0, 'Escalated', 'Mrs. Melissa Shepard', '(835)994-6688', '(266)678-1708x18193', '2025-02-10', '2025-03-12', 'Pass', 'Completed', 'Planned', 'Validated', 'Manual', 'VS478361', 'V5756');
+INSERT INTO regulatoryandmaintenance VALUES (590, 'Up to Date', '2024-12-11', '2025-05-18', 'Due', '2024-10-02', '2025-07-18', 'Complete', 3.8, 'Low Risk', 0, 'Resolved', 'Joseph Rogers', '776.873.4128x57244', '+1-659-972-9676x886', '2025-02-10', '2025-03-01', 'Fail', 'Pending', 'Under Review', 'Validated', 'Electronic', 'VS307079', 'V9802');
+INSERT INTO regulatoryandmaintenance VALUES (593, 'Overdue', '2025-01-04', '2025-02-27', 'Expired', '2024-09-02', '2025-03-29', 'Partial', 29.5, 'Low Risk', 3, 'Pending', 'Kristy Paul', '+1-236-827-6901', '904-899-1660x441', '2025-01-20', '2025-03-04', 'Fail', 'Pending', 'Implemented', 'In Process', 'Hybrid', 'VS692998', 'V1011');
+INSERT INTO regulatoryandmaintenance VALUES (884, 'Overdue', '2024-12-12', '2025-02-21', 'Valid', '2024-09-30', '2025-06-10', 'Complete', 73.7, 'Low Risk', 1, 'Resolved', 'Elizabeth Smith', '+1-550-266-8436x052', '3117986144', '2025-02-04', '2025-03-03', 'Conditional', 'Pending', 'Under Review', 'Validated', 'Electronic', 'VS802392', 'V9785');
+INSERT INTO regulatoryandmaintenance VALUES (93, 'Overdue', '2025-01-09', '2025-02-25', 'Valid', '2024-09-30', '2025-04-25', 'Partial', 43.4, 'Medium Risk', 1, 'Escalated', 'Angela Thompson', '440.805.2766', '770.266.2025x894', '2025-02-19', '2025-02-20', 'Fail', 'Pending', 'Under Review', 'In Process', 'Electronic', 'VS328536', 'V8412');
+INSERT INTO regulatoryandmaintenance VALUES (910, 'Overdue', '2024-11-30', '2025-04-10', 'Expired', '2024-10-27', '2025-02-25', 'Complete', 76.4, 'Low Risk', 4, 'Resolved', 'Donald Brown', '853.888.1837x1511', '733.543.2115x275', '2025-02-14', '2025-03-04', 'Conditional', 'Completed', 'Under Review', 'Validated', 'Electronic', 'VS256156', 'V3077');
+INSERT INTO regulatoryandmaintenance VALUES (911, 'Up to Date', '2025-02-07', '2025-02-25', 'Due', '2024-11-14', '2025-05-03', 'Partial', 44.4, 'Low Risk', 1, 'Pending', 'Donna Wilson', '620.214.7580x5473', '787-837-7768', '2025-02-11', '2025-03-09', 'Conditional', 'Pending', 'Implemented', 'In Process', 'Electronic', 'VS262005', 'V3754');
+INSERT INTO regulatoryandmaintenance VALUES (791, 'Overdue', '2025-02-09', '2025-05-20', 'Due', '2024-11-08', '2025-06-18', 'Complete', 65.7, 'High Risk', 5, 'Escalated', 'Joel Sullivan', '639-655-4286', '4916542089', '2025-02-01', '2025-02-20', 'Conditional', 'Completed', 'Implemented', 'Failed', 'Electronic', 'VS272702', 'V3496');
+INSERT INTO regulatoryandmaintenance VALUES (796, 'Overdue', '2025-01-10', '2025-02-20', 'Due', '2024-08-30', '2025-04-13', 'Complete', 87.6, 'High Risk', 3, 'Escalated', 'Chase Chavez', '+1-812-568-9523x589', '+1-251-542-5050x92262', '2025-01-24', '2025-02-27', 'Conditional', 'None Required', 'Planned', 'Validated', 'Manual', 'VS602740', 'V4397');
+INSERT INTO sensordata VALUES (1, -88.1, 4.4, -81.2, 4, -46.60, -89.00, 0.99, 12.9, 91.5, 'Normal', 'Normal', 'Malfunction', 5.19, 335, 0.32, 9, 0, 10, '2025-02-19 03:32:08', 'N/A', 'C62575', 'V7868');
+INSERT INTO sensordata VALUES (677, -74.1, 3.6, -76.4, 5, -58.00, -90.70, 0.987, 25.3, 101.8, 'Malfunction', 'Triggered', 'Triggered', 8.93, 321, 0.12, 9, 2, 2, '2025-02-18 21:32:08', 'Temperature', 'C72441', 'V2120');
+INSERT INTO sensordata VALUES (681, -65.1, 4.2, -87.6, 0, -57.80, -91.30, 0.819, 25.7, 93.2, 'Triggered', 'Normal', 'Malfunction', 7.22, 892, 1.18, 18, 1, 0, '2025-02-18 20:32:08', 'Temperature', 'C63415', 'V6213');
+INSERT INTO sensordata VALUES (158, -78, 4.0, -88.2, 0, -54.70, -91.20, 0.962, 27.7, 92.8, 'Normal', 'Malfunction', 'Triggered', 7.92, 164, 0.16, 7, 1, 2, '2025-02-18 15:32:08', 'N/A', 'C22121', 'V6332');
+INSERT INTO sensordata VALUES (689, -68.3, 3.7, -74.9, 2, -59.00, -93.50, 0.809, 29.9, 96, 'Normal', 'Normal', 'Triggered', 4.09, 685, 1.23, 16, 5, 9, '2025-02-18 18:32:08', 'GPS', 'C17412', 'V3280');
+INSERT INTO sensordata VALUES (29, -83.7, 2.4, -79, 4, -57.90, -86.40, 0.873, 10.8, 102.7, 'Triggered', 'Malfunction', 'Triggered', 2.83, 746, 1.84, 13, 1, 5, '2025-02-19 01:32:08', 'Battery', 'C21719', 'V8574');
+INSERT INTO sensordata VALUES (836, -87.8, 3.9, -74.4, 0, -50.50, -85.10, 0.881, 16.0, 93.6, 'Malfunction', 'Normal', 'Malfunction', 8.19, 380, 1.13, 3, 0, 0, '2025-02-19 02:32:08', 'N/A', 'C76653', 'V6144');
+INSERT INTO sensordata VALUES (432, -81.2, 2.2, -75.3, 3, -52.10, -86.80, 0.944, 27.7, 104.2, 'Normal', 'Malfunction', 'Triggered', 8.69, 553, 1.96, 13, 2, 10, '2025-02-18 16:32:08', 'N/A', 'C47347', 'V8588');
+INSERT INTO sensordata VALUES (565, -73.9, 4.6, -80.2, 6, -45.60, -85.40, 0.996, 10.4, 102.7, 'Malfunction', 'Malfunction', 'Normal', 5.50, 747, 1.02, 5, 4, 5, '2025-02-19 05:32:08', 'N/A', 'C70184', 'V8587');
+INSERT INTO sensordata VALUES (850, -63.4, 3.0, -77.8, 10, -46.00, -89.40, 0.889, 15.5, 106.3, 'Normal', 'Malfunction', 'Triggered', 9.14, 115, 0.57, 12, 4, 2, '2025-02-18 08:32:08', 'GPS', 'C74708', 'V9408');
+INSERT INTO sensordata VALUES (854, -65.3, 3.6, -82.5, 1, -40.80, -85.00, 0.824, 18.3, 108.9, 'Malfunction', 'Malfunction', 'Triggered', 1.01, 7, 1.67, 1, 4, 4, '2025-02-19 08:32:08', 'N/A', 'C95582', 'V6062');
+INSERT INTO sensordata VALUES (47, -75.6, 4.1, -68.8, 6, -41.50, -90.80, 0.984, 22.4, 101.1, 'Triggered', 'Malfunction', 'Normal', 2.65, 452, 0.45, 11, 4, 9, '2025-02-19 03:32:08', 'Battery', 'C17800', 'V2173');
+INSERT INTO sensordata VALUES (185, -84.8, 4.0, -71.1, 4, -46.70, -87.60, 0.881, 26.4, 106.8, 'Triggered', 'Normal', 'Malfunction', 0.77, 189, 0.1, 20, 1, 4, '2025-02-18 09:32:08', 'Security', 'C84530', 'V6166');
+INSERT INTO sensordata VALUES (863, -74.7, 4.9, -86.6, 2, -49.00, -89.30, 0.851, 24.5, 103.9, 'Triggered', 'Normal', 'Normal', 4.65, 430, 1.1, 16, 1, 3, '2025-02-18 21:32:08', 'Battery', 'C18060', 'V1564');
+INSERT INTO sensordata VALUES (451, -64.4, 4.5, -62.7, 2, -51.70, -87.20, 0.807, 15.4, 108.6, 'Triggered', 'Malfunction', 'Triggered', 8.45, 952, 1.04, 17, 2, 10, '2025-02-18 12:32:08', 'N/A', 'C41615', 'V3166');
+INSERT INTO sensordata VALUES (726, -79.9, 2.5, -66.7, 8, -43.80, -89.50, 0.85, 22.0, 109.2, 'Normal', 'Malfunction', 'Normal', 9.93, 820, 1.09, 14, 3, 9, '2025-02-19 05:32:08', 'Temperature', 'C30520', 'V5381');
+INSERT INTO sensordata VALUES (196, -61.9, 3.7, -83.4, 4, -41.10, -86.10, 0.908, 18.7, 103.3, 'Normal', 'Triggered', 'Triggered', 3.99, 344, 0, 19, 4, 1, '2025-02-18 15:32:08', 'N/A', 'C37076', 'V5756');
+INSERT INTO sensordata VALUES (590, -68.3, 2.3, -87.7, 7, -53.90, -89.80, 0.921, 10.7, 106.8, 'Triggered', 'Malfunction', 'Malfunction', 9.73, 457, 1.94, 1, 5, 6, '2025-02-19 08:32:08', 'Security', 'C12953', 'V9802');
+INSERT INTO sensordata VALUES (593, -84.8, 3.7, -82.9, 6, -52.60, -86.50, 0.816, 24.8, 105.2, 'Triggered', 'Normal', 'Malfunction', 3.36, 78, 1.21, 5, 2, 8, '2025-02-18 11:32:08', 'Security', 'C22047', 'V1011');
+INSERT INTO sensordata VALUES (884, -86.8, 2.7, -67.9, 8, -40.20, -89.20, 0.943, 23.5, 100.9, 'Normal', 'Normal', 'Normal', 9.04, 23, 0.34, 10, 2, 4, '2025-02-19 07:32:08', 'Temperature', 'C68958', 'V9785');
+INSERT INTO sensordata VALUES (93, -65.7, 3.9, -63.7, 10, -54.70, -91.30, 0.928, 17.5, 97.6, 'Normal', 'Triggered', 'Malfunction', 3.27, 960, 1.33, 13, 3, 1, '2025-02-18 09:32:08', 'N/A', 'C32858', 'V8412');
+INSERT INTO sensordata VALUES (910, -88.4, 3.5, -76.9, 4, -46.20, -93.00, 0.816, 20.0, 106.3, 'Triggered', 'Malfunction', 'Normal', 4.33, 397, 0.45, 12, 4, 6, '2025-02-19 07:32:08', 'Temperature', 'C33712', 'V3077');
+INSERT INTO sensordata VALUES (911, -64.9, 3.8, -73.1, 4, -55.90, -93.40, 0.883, 27.2, 102.7, 'Malfunction', 'Normal', 'Normal', 5.87, 560, 1.31, 19, 5, 10, '2025-02-19 01:32:08', 'N/A', 'C11970', 'V3754');
+INSERT INTO sensordata VALUES (791, -77.1, 2.9, -70, 4, -52.30, -94.70, 0.814, 29.6, 106.4, 'Malfunction', 'Normal', 'Malfunction', 6.33, 145, 0.57, 8, 2, 7, '2025-02-18 23:32:08', 'N/A', 'C16721', 'V3496');
+INSERT INTO sensordata VALUES (796, -69.1, 3.2, -76.4, 3, -50.20, -85.10, 0.813, 26.7, 100.6, 'Normal', 'Malfunction', 'Normal', 4.21, 677, 1.11, 12, 0, 9, '2025-02-18 23:32:08', 'Temperature', 'C31223', 'V4397');

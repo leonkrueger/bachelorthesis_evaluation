@@ -30,7 +30,10 @@ results_folder = "test_results"
 write_averages_per_strategy = False
 
 evaluation = F1Score(
-    strict_score=True, include_null_values=True, evaluation_type=EvaluationType.F1_SCORE
+    strict_score=True,
+    include_null_values=True,
+    evaluation_type=EvaluationType.F1_SCORE,
+    allow_normalization=False,
 )
 # evaluation = SparsityEvaluation()
 # evaluation = NumberOfTablesEvaluation()
@@ -97,9 +100,6 @@ def evaluate_experiment_on_one_database(
         if not os.path.isdir(strategy_results_path):
             continue
 
-        if not path.startswith("justine_3_3"):
-            continue
-
         ignore_existing_results = (
             ignore_existing_results or False
         )  # path == "justine_3_3_retry_with_feedback_old_db_prompt"
@@ -131,7 +131,7 @@ def evaluate_experiment_on_one_database(
 
             experiment_results = json.loads(results_file_content)
             results[path][parameters] = evaluation.calculate(
-                experiment_results, gold_standard
+                experiment_results, gold_standard, foreign_keys=[]
             )
 
     if "gold_standard" not in results:
@@ -176,7 +176,7 @@ def evaluate_experiment(
                 continue
             gold_standard = json.loads(file_content)
 
-        ignore_existing_results = False  # experiment_name == "paper_evaluation"
+        ignore_existing_results = experiment_name == "batch_shuffled_columns"
 
         # Pass existing results to avoid re-calculation
         db_results = evaluate_experiment_on_one_database(

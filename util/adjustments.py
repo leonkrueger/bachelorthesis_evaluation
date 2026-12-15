@@ -151,6 +151,21 @@ EXPERIMENTS = {
     #         "justine_3_3_retry_with_feedback_two_shot",
     #     ],
     # },
+    "normalization_evaluation": {
+        "adjustments": [
+            (Adjustments.JOIN_INSERTS, 2, (2, 3)),
+            (Adjustments.SHUFFLE_COLUMNS, []),
+            (Adjustments.BATCH_INSERTS, [0.5], (5, 10)),
+            (Adjustments.DELETE_COLUMN, [0.3]),
+            (Adjustments.USE_COLUMN_SYNONYMS, [0.5]),
+            (Adjustments.DELETE_TABLE, [0.5]),
+            (Adjustments.USE_TABLE_SYNONYMS, [0.6]),
+            (Adjustments.REMOVE_JOIN_NAMES,)
+        ],
+        "strategies": [
+            "justine_3_3_normalization_on_insertion",
+        ],
+    }
 }
 
 FINE_TUNING = {

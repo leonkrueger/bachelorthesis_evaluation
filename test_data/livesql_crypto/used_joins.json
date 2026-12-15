@@ -4,10 +4,6 @@
         "orderexecutions"
     ],
     [
-        "marketstats",
-        "riskandmargin"
-    ],
-    [
         "orders",
         "accountbalances",
         "riskandmargin"

@@ -339,7 +339,7 @@ def join_inserts(
 
     Parameter description:
     - 0: Number of joined tables to create
-    - 1: number of tables to join for each joined table
+    - 1: (min, max) range of tables to join for each joined table
     """
     joins_to_perform = []
     used_tables = set()
@@ -351,7 +351,7 @@ def join_inserts(
             for join in joins_from_dataset
             if len(set(join))
             == len(join)  # Join does not contain a table multiple times
-            and len(join) == params[1]  # Joins have the correct number of tables
+            and params[1][0] <= len(join) <= params[1][1]  # Joins have the correct number of tables
         ]
 
         # Create new "foreign keys" for instances where two foreign keys reference the same table
@@ -382,33 +382,33 @@ def join_inserts(
                 if len(set(join).intersection(used_tables)) == 0
             ]
 
-            if len(usable_joins) == 0:
-                # Try finding a join from foreign keys
-                break
+            if len(usable_joins) > 0:
+                used_join = random.choice(usable_joins)
+                # Find foreign keys to perform the join
+                table_to_idx = {table: i for i, table in enumerate(used_join)}
+                current_joins = []
+                for fk in chain(foreign_keys, extended_foreign_keys):
+                    table_idx = table_to_idx.get(fk["table_name"], -1)
+                    ref_table_idx = table_to_idx.get(fk["reference_table_name"], -1)
+                    if (
+                        table_idx != -1
+                        and ref_table_idx != -1
+                        and table_idx != ref_table_idx
+                    ):
+                        current_joins.append(fk)
+                        for table, idx in table_to_idx.items():
+                            if idx == ref_table_idx:
+                                table_to_idx[table] = table_idx
 
-            used_join = random.choice(usable_joins)
-            # Find foreign keys to perform the join
-            table_to_idx = {table: i for i, table in enumerate(used_join)}
-            for fk in chain(foreign_keys, extended_foreign_keys):
-                table_idx = table_to_idx.get(fk["table_name"], -1)
-                ref_table_idx = table_to_idx.get(fk["reference_table_name"], -1)
-                if (
-                    table_idx != -1
-                    and ref_table_idx != -1
-                    and table_idx != ref_table_idx
-                ):
-                    joins_to_perform.append(fk)
-                    for table, idx in table_to_idx.items():
-                        if idx == ref_table_idx:
-                            table_to_idx[table] = table_idx
-
-            # TODO: Two foreign keys reference the same table, which is not included in the join
-            if len(set(table_to_idx.values())) != 1:
-                print(
-                    f"Error when generating join for {used_join}. Not all tables are connected by foreign keys."
-                )
+                if len(set(table_to_idx.values())) != 1:
+                    print(
+                        f"Error when generating join for {used_join}. Not all tables are connected by foreign keys."
+                    )
+                    continue
+                joins_to_perform.extend(current_joins)
+                used_tables.update(used_join)
+                print(f"Joining tables {used_join}")
                 continue
-            continue
 
         # Do not join tables from different joined tables
         usable_foreign_keys = [
@@ -421,12 +421,13 @@ def join_inserts(
         if len(usable_foreign_keys) == 0:
             break
 
+        num_tables_to_join = random.randint(params[1][0], params[1][1])
         joined_tables = set()
         fk = random.choice(usable_foreign_keys)
         joins_to_perform.append(fk)
         joined_tables.add(fk["table_name"])
         joined_tables.add(fk["reference_table_name"])
-        while len(joined_tables) < params[1]:
+        while len(joined_tables) < num_tables_to_join:
             possible_joins = [
                 fk
                 for fk in usable_foreign_keys
@@ -442,6 +443,8 @@ def join_inserts(
             joined_tables.add(fk["table_name"])
             joined_tables.add(fk["reference_table_name"])
         used_tables.update(joined_tables)
+        print(f"Joining tables {joined_tables}")
+    print("\n\n")
 
     new_combinations = {}
     for name, inserts in combinations.items():
@@ -482,56 +485,80 @@ def join_inserts(
             table_idx = table_to_idx[fk["table_name"]]
             ref_table_idx = table_to_idx[fk["reference_table_name"]]
 
+            fk_cols = [
+                modified_column_name(fk["table_name"], col)
+                for col in fk["column_names"]
+            ]
+            ref_cols = [
+                modified_column_name(fk["reference_table_name"], col)
+                for col in fk["reference_column_names"]
+            ]
+
             # Hash the reference table inserts by the reference column values
-            hashed_reference_table = defaultdict(lambda: [])
-            for insert in idx_to_inserts[ref_table_idx]:
-                ref_key_idx = insert["columns"].index(
-                    modified_column_name(
-                        fk["reference_table_name"],
-                        fk["reference_column_names"][0],
-                    )
-                )
-                hashed_reference_table[insert["values"][ref_key_idx]].append(insert)
-
-            # Join the inserts
+            hashed_reference_table = defaultdict(list)
+            hashed_value_was_used = {}
             joined_inserts = []
-            for insert in idx_to_inserts[table_idx]:
-                mod_key_name = modified_column_name(
-                    fk["table_name"], fk["column_names"][0]
-                )
-                if mod_key_name not in insert["columns"]:
-                    key_idx = -1
-                else:
-                    key_idx = insert["columns"].index(mod_key_name)
 
-                if (
-                    key_idx == -1
-                    or (key := insert["values"][key_idx]) not in hashed_reference_table
-                ):
+            for insert in idx_to_inserts[ref_table_idx]:
+                if not all(col in insert["columns"] for col in ref_cols):
                     joined_insert = copy.deepcopy(insert)
                     joined_insert["table"] = f"justine_joined_table_{i}"
-                    ref_key = modified_column_name(
-                        fk["reference_table_name"], fk["reference_column_names"][0]
-                    )
-                    joined_insert["columns"][key_idx] = ref_key
                     joined_inserts.append(joined_insert)
                     continue
 
+                ref_key_indices = [insert["columns"].index(col) for col in ref_cols]
+                ref_key = tuple(insert["values"][idx] for idx in ref_key_indices)
+                hashed_reference_table[ref_key].append(insert)
+                hashed_value_was_used[ref_key] = False
+
+            # Join the inserts
+            for insert in idx_to_inserts[table_idx]:
+                key_indices = [
+                    insert["columns"].index(col) if col in insert["columns"] else -1
+                    for col in fk_cols
+                ]
+
+                if any(idx == -1 for idx in key_indices) or (
+                    (key := tuple(insert["values"][idx] for idx in key_indices))
+                    not in hashed_reference_table
+                ):
+                    joined_insert = copy.deepcopy(insert)
+                    joined_insert["table"] = f"justine_joined_table_{i}"
+                    for key_idx, ref_col in zip(key_indices, ref_cols):
+                        if key_idx != -1:
+                            joined_insert["columns"][key_idx] = ref_col
+                    joined_inserts.append(joined_insert)
+                    continue
+
+                hashed_value_was_used[key] = True
+                key_idx_set = set(key_indices)
                 for ref_insert in hashed_reference_table[key]:
                     joined_insert = copy.deepcopy(ref_insert)
 
                     joined_insert["table"] = f"justine_joined_table_{i}"
-                    joined_insert["columns"].extend(insert["columns"][:key_idx])
-                    joined_insert["columns"].extend(insert["columns"][key_idx + 1 :])
-                    joined_insert["column_types"].extend(
-                        insert["column_types"][:key_idx]
+                    joined_insert["columns"].extend(
+                        col
+                        for idx, col in enumerate(insert["columns"])
+                        if idx not in key_idx_set
                     )
                     joined_insert["column_types"].extend(
-                        insert["column_types"][key_idx + 1 :]
+                        col_type
+                        for idx, col_type in enumerate(insert["column_types"])
+                        if idx not in key_idx_set
                     )
-                    joined_insert["values"].extend(insert["values"][:key_idx])
-                    joined_insert["values"].extend(insert["values"][key_idx + 1 :])
+                    joined_insert["values"].extend(
+                        val
+                        for idx, val in enumerate(insert["values"])
+                        if idx not in key_idx_set
+                    )
                     joined_inserts.append(joined_insert)
+
+            for hashed_value, was_used in hashed_value_was_used.items():
+                if not was_used:
+                    for ref_insert in hashed_reference_table[hashed_value]:
+                        joined_insert = copy.deepcopy(ref_insert)
+                        joined_insert["table"] = f"justine_joined_table_{i}"
+                        joined_inserts.append(joined_insert)
 
             idx_to_inserts[table_idx] = joined_inserts
             del idx_to_inserts[ref_table_idx]
@@ -539,19 +566,18 @@ def join_inserts(
                 if idx == ref_table_idx:
                     table_to_idx[t] = table_idx
 
-            update_column_synonyms(
-                modified_column_name(fk["table_name"], fk["column_names"][0]),
-                modified_column_name(
-                    fk["reference_table_name"],
-                    fk["reference_column_names"][0],
-                ),
-            )
+            for fk_col, ref_col in zip(fk_cols, ref_cols):
+                update_column_synonyms(fk_col, ref_col)
 
         modified_inserts = []
         for inserts in idx_to_inserts.values():
             # Undo modified column names for all unqiue column names
+            unique_prefixed_cols = {
+                col for insert in inserts for col in insert["columns"]
+            }
+            counter = Counter(col.split("___")[1] for col in unique_prefixed_cols)
+
             for insert in inserts:
-                counter = Counter([c.split("___")[1] for c in insert["columns"]])
                 for i, col in enumerate(insert["columns"]):
                     if counter[col.split("___")[1]] == 1:
                         insert["columns"][i] = col.split("___")[1]

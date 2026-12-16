@@ -1,0 +1,82 @@
+{
+    "spider2_oracle_sql": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_sqlite-sakila": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_credit": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_delivery_center": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_alien": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_polar": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_BowlingLeague": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_museum": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_AdventureWorks": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_solar": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_music": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_vaccine": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_crypto": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_complex_oracle": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_cybermarket": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_northwind": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_WWE": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "spider2_Baseball": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_fake": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    },
+    "livesql_virtual": {
+        "justine_3_3_normalization_on_insertion": {},
+        "gold_standard": 1.0
+    }
+}

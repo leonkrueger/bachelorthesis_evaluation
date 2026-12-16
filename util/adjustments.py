@@ -154,8 +154,8 @@ EXPERIMENTS = {
     "normalization_evaluation": {
         "adjustments": [
             (Adjustments.JOIN_INSERTS, 2, (2, 3)),
-            (Adjustments.SHUFFLE_COLUMNS, []),
             (Adjustments.BATCH_INSERTS, [0.5], (5, 10)),
+            (Adjustments.SHUFFLE_COLUMNS, []),
             (Adjustments.DELETE_COLUMN, [0.3]),
             (Adjustments.USE_COLUMN_SYNONYMS, [0.5]),
             (Adjustments.DELETE_TABLE, [0.5]),

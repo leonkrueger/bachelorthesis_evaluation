@@ -1,1 +1,142 @@
-[]
+[
+    {
+        "table_name": "M_Location",
+        "column_names": [
+            "MID"
+        ],
+        "reference_table_name": "Movie",
+        "reference_column_names": [
+            "MID"
+        ]
+    },
+    {
+        "table_name": "M_Location",
+        "column_names": [
+            "LID"
+        ],
+        "reference_table_name": "Location",
+        "reference_column_names": [
+            "LID"
+        ]
+    },
+    {
+        "table_name": "M_Country",
+        "column_names": [
+            "MID"
+        ],
+        "reference_table_name": "Movie",
+        "reference_column_names": [
+            "MID"
+        ]
+    },
+    {
+        "table_name": "M_Country",
+        "column_names": [
+            "CID"
+        ],
+        "reference_table_name": "Country",
+        "reference_column_names": [
+            "CID"
+        ]
+    },
+    {
+        "table_name": "M_Language",
+        "column_names": [
+            "MID"
+        ],
+        "reference_table_name": "Movie",
+        "reference_column_names": [
+            "MID"
+        ]
+    },
+    {
+        "table_name": "M_Language",
+        "column_names": [
+            "LAID"
+        ],
+        "reference_table_name": "Language",
+        "reference_column_names": [
+            "LAID"
+        ]
+    },
+    {
+        "table_name": "M_Genre",
+        "column_names": [
+            "MID"
+        ],
+        "reference_table_name": "Movie",
+        "reference_column_names": [
+            "MID"
+        ]
+    },
+    {
+        "table_name": "M_Genre",
+        "column_names": [
+            "GID"
+        ],
+        "reference_table_name": "Genre",
+        "reference_column_names": [
+            "GID"
+        ]
+    },
+    {
+        "table_name": "M_Producer",
+        "column_names": [
+            "MID"
+        ],
+        "reference_table_name": "Movie",
+        "reference_column_names": [
+            "MID"
+        ]
+    },
+    {
+        "table_name": "M_Producer",
+        "column_names": [
+            "PID"
+        ],
+        "reference_table_name": "Person",
+        "reference_column_names": [
+            "PID"
+        ]
+    },
+    {
+        "table_name": "M_Director",
+        "column_names": [
+            "MID"
+        ],
+        "reference_table_name": "Movie",
+        "reference_column_names": [
+            "MID"
+        ]
+    },
+    {
+        "table_name": "M_Director",
+        "column_names": [
+            "PID"
+        ],
+        "reference_table_name": "Person",
+        "reference_column_names": [
+            "PID"
+        ]
+    },
+    {
+        "table_name": "M_Cast",
+        "column_names": [
+            "MID"
+        ],
+        "reference_table_name": "Movie",
+        "reference_column_names": [
+            "MID"
+        ]
+    },
+    {
+        "table_name": "M_Cast",
+        "column_names": [
+            "PID"
+        ],
+        "reference_table_name": "Person",
+        "reference_column_names": [
+            "PID"
+        ]
+    }
+]

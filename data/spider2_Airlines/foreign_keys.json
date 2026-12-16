@@ -1,1 +1,82 @@
-[]
+[
+    {
+        "table_name": "boarding_passes",
+        "column_names": [
+            "ticket_no"
+        ],
+        "reference_table_name": "ticket_flights",
+        "reference_column_names": [
+            "ticket_no"
+        ]
+    },
+    {
+        "table_name": "flights",
+        "column_names": [
+            "departure_airport"
+        ],
+        "reference_table_name": "airports_data",
+        "reference_column_names": [
+            "airport_code"
+        ]
+    },
+    {
+        "table_name": "flights",
+        "column_names": [
+            "arrival_airport"
+        ],
+        "reference_table_name": "airports_data",
+        "reference_column_names": [
+            "airport_code"
+        ]
+    },
+    {
+        "table_name": "flights",
+        "column_names": [
+            "aircraft_code"
+        ],
+        "reference_table_name": "aircrafts_data",
+        "reference_column_names": [
+            "aircraft_code"
+        ]
+    },
+    {
+        "table_name": "seats",
+        "column_names": [
+            "aircraft_code"
+        ],
+        "reference_table_name": "aircrafts_data",
+        "reference_column_names": [
+            "aircraft_code"
+        ]
+    },
+    {
+        "table_name": "ticket_flights",
+        "column_names": [
+            "ticket_no"
+        ],
+        "reference_table_name": "tickets",
+        "reference_column_names": [
+            "ticket_no"
+        ]
+    },
+    {
+        "table_name": "ticket_flights",
+        "column_names": [
+            "flight_id"
+        ],
+        "reference_table_name": "flights",
+        "reference_column_names": [
+            "flight_id"
+        ]
+    },
+    {
+        "table_name": "tickets",
+        "column_names": [
+            "book_ref"
+        ],
+        "reference_table_name": "bookings",
+        "reference_column_names": [
+            "book_ref"
+        ]
+    }
+]

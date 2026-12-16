@@ -1,1 +1,122 @@
-[]
+[
+    {
+        "table_name": "eda",
+        "column_names": [
+            "name"
+        ],
+        "reference_table_name": "problem",
+        "reference_column_names": [
+            "name"
+        ]
+    },
+    {
+        "table_name": "feature_importance",
+        "column_names": [
+            "name"
+        ],
+        "reference_table_name": "problem",
+        "reference_column_names": [
+            "name"
+        ]
+    },
+    {
+        "table_name": "solution",
+        "column_names": [
+            "name"
+        ],
+        "reference_table_name": "problem",
+        "reference_column_names": [
+            "name"
+        ]
+    },
+    {
+        "table_name": "model_score",
+        "column_names": [
+            "name"
+        ],
+        "reference_table_name": "problem",
+        "reference_column_names": [
+            "name"
+        ]
+    },
+    {
+        "table_name": "model_importance",
+        "column_names": [
+            "name"
+        ],
+        "reference_table_name": "problem",
+        "reference_column_names": [
+            "name"
+        ]
+    },
+    {
+        "table_name": "model",
+        "column_names": [
+            "name"
+        ],
+        "reference_table_name": "problem",
+        "reference_column_names": [
+            "name"
+        ]
+    },
+    {
+        "table_name": "model_score",
+        "column_names": [
+            "name",
+            "version"
+        ],
+        "reference_table_name": "solution",
+        "reference_column_names": [
+            "name",
+            "version"
+        ]
+    },
+    {
+        "table_name": "model_importance",
+        "column_names": [
+            "name",
+            "version"
+        ],
+        "reference_table_name": "solution",
+        "reference_column_names": [
+            "name",
+            "version"
+        ]
+    },
+    {
+        "table_name": "feature_importance",
+        "column_names": [
+            "name",
+            "version"
+        ],
+        "reference_table_name": "solution",
+        "reference_column_names": [
+            "name",
+            "version"
+        ]
+    },
+    {
+        "table_name": "eda",
+        "column_names": [
+            "name",
+            "version"
+        ],
+        "reference_table_name": "solution",
+        "reference_column_names": [
+            "name",
+            "version"
+        ]
+    },
+    {
+        "table_name": "model",
+        "column_names": [
+            "name",
+            "version"
+        ],
+        "reference_table_name": "solution",
+        "reference_column_names": [
+            "name",
+            "version"
+        ]
+    }
+]

@@ -1,1 +1,52 @@
-[]
+[
+    {
+        "table_name": "cards",
+        "column_names": [
+            "setCode"
+        ],
+        "reference_table_name": "sets",
+        "reference_column_names": [
+            "code"
+        ]
+    },
+    {
+        "table_name": "foreign_data",
+        "column_names": [
+            "uuid"
+        ],
+        "reference_table_name": "cards",
+        "reference_column_names": [
+            "uuid"
+        ]
+    },
+    {
+        "table_name": "legalities",
+        "column_names": [
+            "uuid"
+        ],
+        "reference_table_name": "cards",
+        "reference_column_names": [
+            "uuid"
+        ]
+    },
+    {
+        "table_name": "rulings",
+        "column_names": [
+            "uuid"
+        ],
+        "reference_table_name": "cards",
+        "reference_column_names": [
+            "uuid"
+        ]
+    },
+    {
+        "table_name": "set_translations",
+        "column_names": [
+            "setCode"
+        ],
+        "reference_table_name": "sets",
+        "reference_column_names": [
+            "code"
+        ]
+    }
+]

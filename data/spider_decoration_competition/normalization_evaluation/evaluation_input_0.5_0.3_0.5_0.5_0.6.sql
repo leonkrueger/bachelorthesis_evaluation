@@ -1,0 +1,10 @@
+INSERT INTO (`Country`, `Name`, `Member_ID`, `College_ID`, `Rank_in_Round`, `Decoration_Theme`, `Round_ID`) VALUES ('United States', 'Jack Nicklaus', 1, 1, 1, 'Walk on the Moon', 1);
+INSERT INTO VALUES (5, 7, 'Bobby Nichols', 'Canada');
+INSERT INTO VALUES ('United States', 3, 1, 'Tom Weiskopf', 10, 4, 'Dark Nights');
+INSERT INTO (`Rank_in_Round`, `Round_ID`, `Decoration_Theme`, `Member_ID`, `Name`, `College_ID`, `Country`) VALUES (2, 1, 'Soft Dream', 2, 'Billy Casper', 1, 'United States');
+INSERT INTO (`College_Leader`, `College_Label`, `college_site`, `College_ID`) VALUES ('Andre Arlain', 'Calgary School', 'St. Francis Xavier', 3);
+INSERT INTO `institutes` VALUES ('Saskatchewan School', 'Ottawa', 1, 'Ousame Tounkara'), ('Toronto School', 'Western Ontario', 5, 'Roger Dunbrack');
+INSERT INTO (`Rank_in_Round`, `Round_ID`, `College_ID`, `Name`, `Decoration_Theme`, `Country`, `Member_ID`) VALUES (2, 2, 5, 'Pat Fitzsimons', 'Summer', 'Canada', 6);
+INSERT INTO (`College_Location`, `college_key`, `School_Name`, `Leader_Name`) VALUES ('Minnesota', 2, 'B.C. School', 'Ryan Thelwell');
+INSERT INTO VALUES ('Edmonton School', 4, 'Samir Chahine', 'McGill');
+INSERT INTO (`Rank_in_Round`, `Country`, `College_ID`, `Name`, `Member_ID`, `Decoration_Theme`, `Round_ID`) VALUES (1, 'United States', 3, 'Lee Trevino', 9, 'Happiness', 2), (3, 'United States', 4, 'Tom Watson', 4, 'Sweetie', 2), (NULL, 'Canada', 4, 'Arnold Palmer', 3, NULL, NULL), (NULL, 'Canada', 4, 'J. C. Snead', 8, NULL, NULL), (NULL, 'United States', 2, 'Homero Blancas', 5, NULL, NULL);

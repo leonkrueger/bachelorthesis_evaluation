@@ -1,1 +1,42 @@
-[]
+[
+    {
+        "table_name": "transactions_1k",
+        "column_names": [
+            "CustomerID"
+        ],
+        "reference_table_name": "customers",
+        "reference_column_names": [
+            "CustomerID"
+        ]
+    },
+    {
+        "table_name": "transactions_1k",
+        "column_names": [
+            "GasStationID"
+        ],
+        "reference_table_name": "gasstations",
+        "reference_column_names": [
+            "GasStationID"
+        ]
+    },
+    {
+        "table_name": "transactions_1k",
+        "column_names": [
+            "ProductID"
+        ],
+        "reference_table_name": "products",
+        "reference_column_names": [
+            "ProductID"
+        ]
+    },
+    {
+        "table_name": "yearmonth",
+        "column_names": [
+            "CustomerID"
+        ],
+        "reference_table_name": "customers",
+        "reference_column_names": [
+            "CustomerID"
+        ]
+    }
+]

@@ -1,1 +1,44 @@
-[]
+[
+    {
+        "table_name": "victims",
+        "column_names": [
+            "case_id"
+        ],
+        "reference_table_name": "collisions",
+        "reference_column_names": [
+            "case_id"
+        ]
+    },
+    {
+        "table_name": "parties",
+        "column_names": [
+            "case_id"
+        ],
+        "reference_table_name": "collisions",
+        "reference_column_names": [
+            "case_id"
+        ]
+    },
+    {
+        "table_name": "victims",
+        "column_names": [
+            "case_id",
+            "party_number"
+        ],
+        "reference_table_name": "parties",
+        "reference_column_names": [
+            "case_id",
+            "party_number"
+        ]
+    },
+    {
+        "table_name": "case_ids",
+        "column_names": [
+            "case_id"
+        ],
+        "reference_table_name": "collisions",
+        "reference_column_names": [
+            "case_id"
+        ]
+    }
+]

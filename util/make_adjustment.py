@@ -302,7 +302,7 @@ def shuffle_columns(
             random.shuffle(indices)
 
             shuffled_values = (
-                [[] for _ in range(len(modified_inserts["values"]))]
+                [[] for _ in range(len(modified_insert["values"]))]
                 if is_multirow_insert
                 else []
             )
@@ -444,7 +444,7 @@ def join_inserts(
             joined_tables.add(fk["reference_table_name"])
         used_tables.update(joined_tables)
         print(f"Joining tables {joined_tables}")
-    print("\n\n")
+    print("\n")
 
     new_combinations = {}
     for name, inserts in combinations.items():

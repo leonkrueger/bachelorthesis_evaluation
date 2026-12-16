@@ -1,1 +1,62 @@
-[]
+[
+    {
+        "table_name": "genre",
+        "column_names": [
+            "movie_id"
+        ],
+        "reference_table_name": "movies",
+        "reference_column_names": [
+            "id"
+        ]
+    },
+    {
+        "table_name": "ratings",
+        "column_names": [
+            "movie_id"
+        ],
+        "reference_table_name": "movies",
+        "reference_column_names": [
+            "id"
+        ]
+    },
+    {
+        "table_name": "director_mapping",
+        "column_names": [
+            "movie_id"
+        ],
+        "reference_table_name": "movies",
+        "reference_column_names": [
+            "id"
+        ]
+    },
+    {
+        "table_name": "director_mapping",
+        "column_names": [
+            "name_id"
+        ],
+        "reference_table_name": "names",
+        "reference_column_names": [
+            "id"
+        ]
+    },
+    {
+        "table_name": "role_mapping",
+        "column_names": [
+            "movie_id"
+        ],
+        "reference_table_name": "movies",
+        "reference_column_names": [
+            "id"
+        ]
+    },
+    {
+        "table_name": "role_mapping",
+        "column_names": [
+            "name_id"
+        ],
+        "reference_table_name": "names",
+        "reference_column_names": [
+            "id"
+        ]
+    }
+]

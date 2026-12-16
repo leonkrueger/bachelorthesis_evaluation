@@ -24,7 +24,7 @@
         "column_names": [
             "country_id"
         ],
-        "reference_table_name": "country",
+        "reference_table_name": "Country",
         "reference_column_names": [
             "id"
         ]
